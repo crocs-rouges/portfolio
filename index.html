@@ -2,19 +2,22 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Romain Chevalier — Gameplay Programmer & Game Designer</title>
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <title>Romain Chevalier — Gameplay Programmer &amp; Game Designer</title>
         <meta
             name="description"
-            content="Portfolio de Romain Chevalier — Gameplay Programmer & Game Designer à ISART Digital. Spécialisé en C#, Unity, Godot, physique 2.5D, génération procédurale et Game Feel."
+            content="Portfolio de Romain Chevalier — Gameplay Programmer &amp; Game Designer à ISART Digital. Spécialisé en C#, Unity 6 (URP), Godot, physique 2.5D, génération procédurale et Game Feel."
         />
         <meta name="author" content="Romain Chevalier" />
-        <meta name="theme-color" content="#232136" />
+        <meta name="theme-color" content="#191724" />
 
         <!-- Open Graph / Social Sharing -->
         <meta
             property="og:title"
-            content="Romain Chevalier — Gameplay Programmer & Game Designer"
+            content="Romain Chevalier — Gameplay Programmer &amp; Game Designer"
         />
         <meta
             property="og:description"
@@ -27,7 +30,7 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta
             name="twitter:title"
-            content="Romain Chevalier — Gameplay Programmer & Game Designer"
+            content="Romain Chevalier — Gameplay Programmer &amp; Game Designer"
         />
         <meta
             name="twitter:description"
@@ -38,93 +41,188 @@
         <!-- Favicon -->
         <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
 
-        <!-- Google Fonts: Inter & Fira Code & Press Start 2P (for Game Mode) -->
+        <!-- Google Fonts: Inter, Fira Code & Press Start 2P (for Game Mode headings) -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
             rel="stylesheet"
         />
 
-        <!-- Feather Icons for Folder/Github icons -->
+        <!-- Feather Icons -->
         <script src="https://unpkg.com/feather-icons" defer></script>
 
         <link rel="stylesheet" type="text/css" href="CSS/style.css" />
     </head>
     <body>
-        <canvas id="bg-canvas"></canvas>
-        <div id="cursor"></div>
-        <div id="cursor-follower"></div>
-        <div class="ambient-glow"></div>
-        <div class="crt-overlay"></div>
-        <div class="xp-bar-container"><div class="xp-bar-fill"></div></div>
+        <a href="#main-content" class="skip-link" data-i18n="skip_to_content"
+            >Aller au contenu principal</a
+        >
 
-        <header class="header">
-            <nav class="nav-container">
-                <a href="#" class="logo">Romain Chevalier</a>
+        <canvas id="bg-canvas" aria-hidden="true"></canvas>
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="crt-overlay" aria-hidden="true"></div>
+        <div class="xp-bar-container" aria-hidden="true">
+            <div class="xp-bar-fill"></div>
+        </div>
 
-                <div class="nav-right">
+        <header class="header" id="site-header">
+            <nav class="nav-container" aria-label="Navigation principale">
+                <a href="#hero" class="logo">
+                    <span class="logo-mark" aria-hidden="true">RC</span>
+                    <span class="logo-text">Romain Chevalier</span>
+                </a>
+
+                <ul class="nav-links" id="nav-links">
+                    <li>
+                        <a href="#about" data-i18n="nav_about">À propos</a>
+                    </li>
+                    <li>
+                        <a href="#software" data-i18n="nav_software">Projets</a>
+                    </li>
+                    <li>
+                        <a href="#video" data-i18n="nav_video">Vidéos</a>
+                    </li>
+                    <li>
+                        <a href="#art" data-i18n="nav_art">Galerie</a>
+                    </li>
+                    <li>
+                        <a href="#contact" data-i18n="nav_contact">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="nav-controls">
                     <button
-                        id="game-mode-toggle"
-                        class="game-mode-btn"
-                        aria-label="Toggle Game Mode"
+                        type="button"
+                        id="sfx-toggle"
+                        class="icon-toggle-btn"
+                        aria-pressed="false"
+                        aria-label="Activer les effets sonores"
+                        data-i18n-aria="sfx_toggle_on"
+                        title="SFX"
                     >
-                        <span class="game-dot"></span>
-                        <span data-i18n="game_mode_btn">GAME MODE</span>
+                        <span class="icon-swap-slot" aria-hidden="true">
+                            <svg
+                                class="icon-state-off"
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polygon
+                                    points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+                                ></polygon>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg
+                                class="icon-state-on"
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polygon
+                                    points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+                                ></polygon>
+                                <path
+                                    d="M15.54 8.46a5 5 0 0 1 0 7.07"
+                                ></path>
+                                <path
+                                    d="M19.07 4.93a10 10 0 0 1 0 14.14"
+                                ></path>
+                            </svg>
+                        </span>
                     </button>
 
-                    <ul class="nav-links">
-                        <li>
-                            <a href="#about" data-i18n="nav_about">About</a>
-                        </li>
-                        <li>
-                            <a href="#software" data-i18n="nav_software"
-                                >Software</a
-                            >
-                        </li>
-                        <li>
-                            <a href="#video" data-i18n="nav_video">Video</a>
-                        </li>
-                        <li><a href="#art" data-i18n="nav_art">Art</a></li>
-                        <li>
-                            <a href="#contact" data-i18n="nav_contact"
-                                >Contact</a
-                            >
-                        </li>
-                    </ul>
+                    <button
+                        type="button"
+                        id="game-mode-toggle"
+                        class="game-mode-btn"
+                        aria-pressed="false"
+                        aria-label="Activer le Game Mode"
+                        data-i18n-aria="game_mode_aria_on"
+                    >
+                        <span class="game-dot" aria-hidden="true"></span>
+                        <span class="game-mode-label-full" data-i18n="game_mode_btn"
+                            >GAME MODE</span
+                        >
+                        <span class="game-mode-label-short" aria-hidden="true"
+                            >GAME</span
+                        >
+                    </button>
 
                     <button
+                        type="button"
                         id="language-toggle"
                         class="lang-btn"
-                        aria-label="Toggle language"
+                        aria-label="Switch to English"
                     >
                         EN
                     </button>
 
-                    <!-- Mobile Menu Button -->
                     <button
+                        type="button"
                         class="mobile-menu-btn"
                         id="mobile-menu-btn"
-                        aria-label="Menu"
+                        aria-label="Ouvrir le menu"
                         aria-expanded="false"
                         aria-controls="nav-links"
                     >
-                        <i data-feather="menu"></i>
+                        <span class="icon-swap-slot" aria-hidden="true">
+                            <svg
+                                class="icon-state-off"
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                            <svg
+                                class="icon-state-on"
+                                viewBox="0 0 24 24"
+                                width="22"
+                                height="22"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </span>
                     </button>
                 </div>
             </nav>
         </header>
 
-        <!-- Social links fixed on the left (typical of this design) -->
-        <div class="social-side-left">
+        <!-- Fixed side social links (desktop wide only) -->
+        <aside class="social-side-left" aria-label="Réseaux sociaux">
             <ul>
                 <li>
                     <a
                         href="https://github.com/crocs-rouges"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="GitHub"
-                        ><i data-feather="github"></i
+                        aria-label="Profil GitHub de Romain Chevalier"
+                        ><i data-feather="github" aria-hidden="true"></i
                     ></a>
                 </li>
                 <li>
@@ -132,66 +230,72 @@
                         href="https://www.linkedin.com/in/romain-chevalier-17811341b/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                        ><i data-feather="linkedin"></i
+                        aria-label="Profil LinkedIn de Romain Chevalier"
+                        ><i data-feather="linkedin" aria-hidden="true"></i
                     ></a>
                 </li>
                 <li>
                     <a
                         href="mailto:romain.chevalier40@gmail.com"
-                        aria-label="Email"
-                        ><i data-feather="mail"></i
+                        aria-label="Envoyer un email à Romain Chevalier"
+                        ><i data-feather="mail" aria-hidden="true"></i
                     ></a>
                 </li>
             </ul>
-        </div>
+        </aside>
 
-        <!-- Email fixed on the right -->
-        <div class="social-side-right">
-            <a href="mailto:romain.chevalier40@gmail.com" class="email-link"
+        <aside class="social-side-right" aria-label="Adresse email directe">
+            <a
+                href="mailto:romain.chevalier40@gmail.com"
+                class="email-link"
                 >romain.chevalier40@gmail.com</a
             >
-        </div>
+        </aside>
 
-        <main class="main-container">
+        <main id="main-content" class="main-container">
             <!-- HERO -->
             <section class="hero-section" id="hero">
-                <div class="hero-content">
-                    <div class="hero-ascii" aria-hidden="true">
-                        <canvas id="ascii-canvas"></canvas>
-                    </div>
+                <div class="hero-grid">
                     <div class="hero-text">
-                        <div class="availability-badge">
-                            <span class="status-pulse"></span>
+                        <div class="availability-badge hero-reveal">
+                            <span
+                                class="status-pulse"
+                                aria-hidden="true"
+                            ></span>
                             <span data-i18n="hero_status"
                                 >Stage : 5 Mai – 31 Août • Gameplay Programmer /
                                 Tech Designer</span
                             >
                         </div>
-                        <h1 class="hero-title">
-                            <span data-i18n="hero_intro_start">hi, </span
+
+                        <h1 class="hero-title hero-reveal">
+                            <span data-i18n="hero_intro_start"
+                                >Salut, moi c'est </span
                             ><span class="highlight" data-i18n="hero_intro_name"
-                                >romain</span
-                            ><span data-i18n="hero_intro_end"> here.</span>
+                                >Romain</span
+                            ><span data-i18n="hero_intro_end">.</span>
                         </h1>
-                        <h2 class="hero-subtitle" data-i18n="hero_subtitle">
-                            Passionné par la conception et la création de jeux
-                            vidéo.
-                        </h2>
+
+                        <p class="hero-subtitle hero-reveal" data-i18n="hero_subtitle">
+                            Gameplay Programmer &amp; Game Designer — je conçois
+                            des systèmes de jeu réactifs et mémorables.
+                        </p>
+
                         <p
-                            class="hero-description"
+                            class="hero-description hero-reveal"
                             data-i18n="hero_desc_merged"
                         >
-                            Game Designer & Programmer. Je crée des mondes
-                            interactifs. Étudiant à ISART Digital passionné par
-                            l'architecture logicielle et le Gameplay
-                            Programming. Je code principalement en C# et Python.
+                            Étudiant à ISART Digital Paris, passionné par
+                            l'architecture logicielle, la physique custom, la
+                            génération procédurale et le Game Feel. Je code
+                            principalement en C# (Unity 6 / Godot) et Python.
                         </p>
-                        <div class="hero-cta-group">
-                            <a href="#contact" class="btn-primary interactive">
-                                <i data-feather="send"></i>
-                                <span data-i18n="btn_contact_me"
-                                    >Me Contacter</span
+
+                        <div class="hero-cta-group hero-reveal">
+                            <a href="#software" class="btn-primary interactive">
+                                <i data-feather="layers" aria-hidden="true"></i>
+                                <span data-i18n="btn_view_projects"
+                                    >Voir mes projets</span
                                 >
                             </a>
                             <a
@@ -201,764 +305,1314 @@
                                 class="btn-secondary interactive"
                                 download="CV_Romain_Chevalier.pdf"
                             >
-                                <i data-feather="file-text"></i>
+                                <i
+                                    data-feather="file-text"
+                                    aria-hidden="true"
+                                ></i>
                                 <span data-i18n="btn_download_cv"
                                     >Télécharger mon CV</span
                                 >
                             </a>
+                            <a href="#contact" class="btn-ghost interactive">
+                                <span data-i18n="btn_contact_me"
+                                    >Me contacter</span
+                                >
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+
+                        <ul
+                            class="hero-credibility-strip hero-reveal"
+                            aria-label="Spécialités principales"
+                        >
+                            <li>Unity 6 · URP</li>
+                            <li>Godot · C#</li>
+                            <li data-i18n="strip_arch">Architecture Gameplay</li>
+                            <li>ISART Digital Paris</li>
+                        </ul>
+                    </div>
+
+                    <div class="hero-viewport hero-reveal">
+                        <div class="viewport-frame">
+                            <div class="viewport-bar">
+                                <div
+                                    class="viewport-dots"
+                                    aria-hidden="true"
+                                >
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                                <span class="viewport-title"
+                                    >PORTRAIT_VIEWPORT · ASCII</span
+                                >
+                                <button
+                                    type="button"
+                                    id="ascii-shatter-btn"
+                                    class="viewport-action-btn"
+                                    data-i18n="viewport_shatter_btn"
+                                >
+                                    Fragmenter
+                                </button>
+                            </div>
+                            <div class="viewport-stage" id="ascii-stage">
+                                <canvas
+                                    id="ascii-canvas"
+                                    role="img"
+                                    aria-label="Portrait interactif en particules ASCII de Romain Chevalier"
+                                ></canvas>
+                            </div>
+                            <div class="viewport-footer">
+                                <span
+                                    class="viewport-hint"
+                                    data-i18n="viewport_hint"
+                                    >Cliquez sur le portrait pour le
+                                    fragmenter</span
+                                >
+                                <span class="viewport-fps" aria-hidden="true"
+                                    >60 FPS</span
+                                >
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ABOUT -->
+            <!-- ABOUT (Bento Grid) -->
             <section class="section" id="about">
                 <h2 class="numbered-heading reveal-up">
-                    <span class="slash">/</span>
-                    <span data-i18n="about_title">about me</span>
+                    <span class="slash" aria-hidden="true">/</span>
+                    <span data-i18n="about_title">à propos</span>
                 </h2>
 
-                <div class="about-content reveal-up">
-                    <div class="about-text">
-                        <div class="quick-facts stagger-container">
-                            <div
-                                class="fact-item stagger-item"
-                                style="transition-delay: 0.1s"
-                            >
-                                <i data-feather="map-pin"></i> Paris, France
-                            </div>
-                            <div
-                                class="fact-item stagger-item"
-                                style="transition-delay: 0.2s"
-                            >
-                                <i data-feather="award"></i> ISART Digital
-                            </div>
-                            <div
-                                class="fact-item stagger-item"
-                                style="transition-delay: 0.3s"
-                            >
-                                <i data-feather="code"></i> Gameplay Programmer
-                                & Tech Designer
-                            </div>
+                <div class="about-bento">
+                    <!-- Bio & Identity -->
+                    <article class="bento-card bento-bio reveal-up">
+                        <div class="quick-facts">
+                            <span class="fact-item">
+                                <i
+                                    data-feather="map-pin"
+                                    aria-hidden="true"
+                                ></i>
+                                <span data-i18n="fact_location"
+                                    >Paris, France</span
+                                >
+                            </span>
+                            <span class="fact-item">
+                                <i data-feather="award" aria-hidden="true"></i>
+                                <span>ISART Digital</span>
+                            </span>
+                            <span class="fact-item">
+                                <i data-feather="code" aria-hidden="true"></i>
+                                <span data-i18n="fact_role"
+                                    >Gameplay Programmer &amp; Tech Designer</span
+                                >
+                            </span>
                         </div>
 
-                        <p data-i18n="moti_p1">
-                            Étudiant en Game Design & Programming à ISART
+                        <p class="bio-lead" data-i18n="moti_p1">
+                            Étudiant en Game Design &amp; Programming à ISART
                             Digital, je me forge une expertise solide en
                             <strong
                                 >C#, Shaders et Architecture logicielle</strong
                             >
-                            (Unity/Godot). Mon objectif est de devenir un
-                            Gameplay Programmer complet, capable d'allier
-                            rigueur technique et vision créative.
+                            (Unity 6 / Godot). Mon objectif est de concevoir des
+                            systèmes de gameplay solides, lisibles et agréables
+                            à jouer.
+                        </p>
+                        <p class="bio-secondary" data-i18n="moti_p2">
+                            En parallèle de ma formation, j'explore la
+                            génération procédurale, la physique 2.5D et les
+                            outils de production afin d'allier rigueur technique
+                            et sens du Game Feel.
                         </p>
 
-                        <div class="philosophy-block reveal-up">
-                            <h3 class="philosophy-title">
-                                <i data-feather="book-open"></i>
-                                <span data-i18n="philo_title"
-                                    >Ma Vision & Philosophie</span
+                        <div class="languages-row" aria-label="Langues parlées">
+                            <div class="language-item">
+                                <span class="lang-code" aria-hidden="true"
+                                    >FR</span
                                 >
-                            </h3>
-                            <ul class="philosophy-list">
-                                <li data-i18n="philo_1">
-                                    <strong>La Force Silencieuse :</strong>
-                                    Puissance sans besoin de validation,
-                                    l'action prime sur les mots.
-                                </li>
-                                <li data-i18n="philo_2">
-                                    <strong
-                                        >L'Excellence par l'Habitude :</strong
-                                    >
-                                    Faire de la qualité une répétition, pas un
-                                    acte isolé.
-                                </li>
-                                <li data-i18n="philo_3">
-                                    <strong>Design Systems :</strong>
-                                    <em
-                                        >"Créer des systèmes qui résistent au
-                                        joueur pour valoriser son intelligence
-                                        et son effort."</em
-                                    >
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- FORMATION / EDUCATION TIMELINE -->
-                        <div class="education-block reveal-up">
-                            <h3 class="education-title">
-                                <i data-feather="award"></i>
-                                <span data-i18n="edu_title">Formation</span>
-                            </h3>
-                            <div class="timeline">
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <h4
-                                                class="timeline-degree"
-                                                data-i18n="edu_degree_1"
-                                            >
-                                                Bachelor Game Design &
-                                                Programming
-                                            </h4>
-                                            <span class="timeline-date"
-                                                >2025 — 2030</span
-                                            >
-                                        </div>
-                                        <p class="timeline-school">
-                                            ISART DIGITAL, Paris
-                                        </p>
-                                        <p
-                                            class="timeline-desc"
-                                            data-i18n="edu_desc_1"
-                                        >
-                                            Spécialisation Gameplay Programming
-                                            (Unity/C# & Godot), intégration du
-                                            Game Feel, architecture logicielle
-                                            et optimisation.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="timeline-item">
-                                    <div class="timeline-dot"></div>
-                                    <div class="timeline-content">
-                                        <div class="timeline-header">
-                                            <h4
-                                                class="timeline-degree"
-                                                data-i18n="edu_degree_2"
-                                            >
-                                                Baccalauréat Général
-                                            </h4>
-                                            <span class="timeline-date"
-                                                >Mention</span
-                                            >
-                                        </div>
-                                        <p class="timeline-school">
-                                            Filière Scientifique
-                                        </p>
-                                        <p
-                                            class="timeline-desc"
-                                            data-i18n="edu_desc_2"
-                                        >
-                                            Spécialités Mathématiques, NSI
-                                            (Numérique & Sciences Informatiques)
-                                            et Mathématiques Expertes.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="tech-intro" data-i18n="tech_intro">
-                            Technologies et savoir-faire clés :
-                        </p>
-                        <div class="skills-container stagger-container">
-                            <div
-                                class="skill-category stagger-item"
-                                style="transition-delay: 0.1s"
-                            >
-                                <h4>Moteurs & Outils</h4>
-                                <ul class="skills-list">
-                                    <li>Unity (Expertise) & Godot</li>
-                                    <li>Visual Studio & Git</li>
-                                    <li>Unreal Engine (Blueprints)</li>
-                                </ul>
-                            </div>
-                            <div
-                                class="skill-category stagger-item"
-                                style="transition-delay: 0.2s"
-                            >
-                                <h4>Langages & Code</h4>
-                                <ul class="skills-list">
-                                    <li>C# (Niveau Avancé)</li>
-                                    <li>Python & Outils Custom</li>
-                                    <li>JavaScript, HTML5 / CSS3</li>
-                                </ul>
-                            </div>
-                            <div
-                                class="skill-category stagger-item"
-                                style="transition-delay: 0.3s"
-                            >
-                                <h4>Savoir-Faire Gameplay</h4>
-                                <ul class="skills-list">
-                                    <li>Architecture (Design Patterns)</li>
-                                    <li>Maths (Vecteurs, Trigo)</li>
-                                    <li>Optimisation (Memory, FPS)</li>
-                                </ul>
-                            </div>
-                            <div
-                                class="skill-category stagger-item"
-                                style="transition-delay: 0.4s"
-                            >
-                                <h4>Game Design & Prod</h4>
-                                <ul class="skills-list">
-                                    <li>Juiciness & Game Feel</li>
-                                    <li>Prototypage Rapide</li>
-                                    <li>Utilisation de l'IA en prod</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- LANGUAGES BADGES -->
-                        <div class="languages-row reveal-up">
-                            <div class="language-item">
-                                <span class="lang-flag">🇫🇷</span>
-                                <span class="lang-name">Français</span>
-                                <span class="lang-level">(Maternelle)</span>
+                                <span class="lang-name" data-i18n="lang_fr_name"
+                                    >Français</span
+                                >
+                                <span
+                                    class="lang-level"
+                                    data-i18n="lang_fr_level"
+                                    >Maternelle</span
+                                >
                             </div>
                             <div class="language-item">
-                                <span class="lang-flag">🇬🇧</span>
-                                <span class="lang-name">Anglais</span>
-                                <span class="lang-level">(C1 • Courant)</span>
+                                <span class="lang-code" aria-hidden="true"
+                                    >EN</span
+                                >
+                                <span class="lang-name" data-i18n="lang_en_name"
+                                    >Anglais</span
+                                >
+                                <span
+                                    class="lang-level"
+                                    data-i18n="lang_en_level"
+                                    >C1 · Courant</span
+                                >
                             </div>
                             <div class="language-item">
-                                <span class="lang-flag">🇯🇵</span>
-                                <span class="lang-name">Japonais</span>
-                                <span class="lang-level">(A1 • Notions)</span>
+                                <span class="lang-code" aria-hidden="true"
+                                    >JP</span
+                                >
+                                <span class="lang-name" data-i18n="lang_jp_name"
+                                    >Japonais</span
+                                >
+                                <span
+                                    class="lang-level"
+                                    data-i18n="lang_jp_level"
+                                    >A1 · Notions</span
+                                >
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="about-pic">
-                        <div class="wrapper">
+                    <!-- Portrait Photo (True Colors) -->
+                    <div class="bento-card bento-portrait reveal-up">
+                        <div class="portrait-media">
                             <img
                                 src="public/about_me.webp"
-                                alt="Romain Chevalier"
+                                alt="Portrait de Romain Chevalier"
+                                width="576"
+                                height="1024"
+                                loading="lazy"
                             />
                         </div>
+                        <div class="portrait-caption">
+                            <span class="portrait-name">Romain Chevalier</span>
+                            <span
+                                class="portrait-role"
+                                data-i18n="portrait_role"
+                                >ISART Digital · Promo 2030</span
+                            >
+                        </div>
                     </div>
+
+                    <!-- Education Timeline -->
+                    <article class="bento-card bento-education reveal-up">
+                        <h3 class="bento-card-title">
+                            <i data-feather="award" aria-hidden="true"></i>
+                            <span data-i18n="edu_title">Formation</span>
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div
+                                    class="timeline-dot"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h4
+                                            class="timeline-degree"
+                                            data-i18n="edu_degree_1"
+                                        >
+                                            Bachelor Game Design &amp;
+                                            Programming
+                                        </h4>
+                                        <span class="timeline-date"
+                                            >2025 – 2030</span
+                                        >
+                                    </div>
+                                    <p class="timeline-school">
+                                        ISART DIGITAL, Paris
+                                    </p>
+                                    <p
+                                        class="timeline-desc"
+                                        data-i18n="edu_desc_1"
+                                    >
+                                        Spécialisation Gameplay Programming
+                                        (Unity/C# &amp; Godot), intégration du
+                                        Game Feel, architecture logicielle et
+                                        optimisation.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div
+                                    class="timeline-dot"
+                                    aria-hidden="true"
+                                ></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h4
+                                            class="timeline-degree"
+                                            data-i18n="edu_degree_2"
+                                        >
+                                            Baccalauréat Général
+                                        </h4>
+                                        <span
+                                            class="timeline-date"
+                                            data-i18n="edu_honors"
+                                            >Mention</span
+                                        >
+                                    </div>
+                                    <p
+                                        class="timeline-school"
+                                        data-i18n="edu_school_2"
+                                    >
+                                        Filière Scientifique
+                                    </p>
+                                    <p
+                                        class="timeline-desc"
+                                        data-i18n="edu_desc_2"
+                                    >
+                                        Spécialités Mathématiques, NSI
+                                        (Numérique &amp; Sciences Informatiques)
+                                        et Mathématiques Expertes.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Vision & Philosophy -->
+                    <article class="bento-card bento-philosophy reveal-up">
+                        <h3 class="bento-card-title">
+                            <i data-feather="compass" aria-hidden="true"></i>
+                            <span data-i18n="philo_title"
+                                >Ma Vision &amp; Philosophie</span
+                            >
+                        </h3>
+                        <blockquote
+                            class="philosophy-quote"
+                            data-i18n="philo_quote"
+                        >
+                            « Créer des systèmes qui résistent au joueur pour
+                            valoriser son intelligence et son effort. »
+                        </blockquote>
+                        <ul class="philosophy-list">
+                            <li data-i18n="philo_1">
+                                <strong>La Force Silencieuse :</strong>
+                                Puissance sans besoin de validation, l'action
+                                prime sur les mots.
+                            </li>
+                            <li data-i18n="philo_2">
+                                <strong>L'Excellence par l'Habitude :</strong>
+                                Faire de la qualité une répétition, pas un acte
+                                isolé.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <!-- Skills Grid (100% i18n) -->
+                    <article class="bento-card bento-skills reveal-up">
+                        <h3 class="bento-card-title">
+                            <i data-feather="cpu" aria-hidden="true"></i>
+                            <span data-i18n="tech_intro"
+                                >Technologies &amp; Savoir-faire clés</span
+                            >
+                        </h3>
+                        <div class="skills-container">
+                            <div class="skill-category">
+                                <h4 data-i18n="skill_cat_engines">
+                                    Moteurs &amp; Outils
+                                </h4>
+                                <ul class="skills-list">
+                                    <li data-i18n="skill_eng_1">
+                                        Unity 6 (Expertise) &amp; Godot
+                                    </li>
+                                    <li data-i18n="skill_eng_2">
+                                        Visual Studio &amp; Git
+                                    </li>
+                                    <li data-i18n="skill_eng_3">
+                                        Unreal Engine (Blueprints)
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h4 data-i18n="skill_cat_lang">
+                                    Langages &amp; Code
+                                </h4>
+                                <ul class="skills-list">
+                                    <li data-i18n="skill_lang_1">
+                                        C# (Niveau avancé)
+                                    </li>
+                                    <li data-i18n="skill_lang_2">
+                                        Python &amp; Outils custom
+                                    </li>
+                                    <li data-i18n="skill_lang_3">
+                                        JavaScript, HTML5 / CSS3
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h4 data-i18n="skill_cat_gameplay">
+                                    Savoir-Faire Gameplay
+                                </h4>
+                                <ul class="skills-list">
+                                    <li data-i18n="skill_gp_1">
+                                        Architecture (Design Patterns)
+                                    </li>
+                                    <li data-i18n="skill_gp_2">
+                                        Maths (Vecteurs, Trigo, Splines)
+                                    </li>
+                                    <li data-i18n="skill_gp_3">
+                                        Optimisation (Mémoire, FPS)
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h4 data-i18n="skill_cat_gd">
+                                    Game Design &amp; Prod
+                                </h4>
+                                <ul class="skills-list">
+                                    <li data-i18n="skill_gd_1">
+                                        Juiciness &amp; Game Feel
+                                    </li>
+                                    <li data-i18n="skill_gd_2">
+                                        Prototypage rapide
+                                    </li>
+                                    <li data-i18n="skill_gd_3">
+                                        Workflow IA en production
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </section>
 
-            <!-- SOFTWARE (Projects) -->
+            <!-- SOFTWARE / PROJECTS -->
             <section class="section" id="software">
                 <div class="section-header-row reveal-up">
                     <h2 class="numbered-heading">
-                        <span class="slash">/</span>
-                        <span data-i18n="software_title">software</span>
+                        <span class="slash" aria-hidden="true">/</span>
+                        <span data-i18n="software_title">projets</span>
                     </h2>
                     <a
                         href="https://github.com/crocs-rouges"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="view-all-link"
-                        data-i18n="view_all_projects"
-                        >View All Projects &rarr;</a
                     >
+                        <span data-i18n="view_all_projects"
+                            >Voir tous les projets</span
+                        >
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
                 </div>
 
-                <!-- Project Technology Filters -->
-                <div class="project-filters reveal-up">
+                <!-- Project Technology Filters with Tabular Counts -->
+                <div
+                    class="project-filters reveal-up"
+                    role="group"
+                    aria-label="Filtrer les projets par technologie"
+                >
                     <button
+                        type="button"
                         class="project-filter-btn active"
                         data-filter="all"
-                        data-i18n="pfilter_all"
+                        aria-pressed="true"
                     >
-                        Tout
+                        <span data-i18n="pfilter_all">Tout</span>
+                        <span class="filter-count" data-count-for="all">9</span>
                     </button>
                     <button
+                        type="button"
                         class="project-filter-btn"
                         data-filter="unity"
-                        data-i18n="pfilter_unity"
+                        aria-pressed="false"
                     >
-                        Unity & C#
+                        <span data-i18n="pfilter_unity">Unity &amp; C#</span>
+                        <span class="filter-count" data-count-for="unity"
+                            >4</span
+                        >
                     </button>
                     <button
+                        type="button"
                         class="project-filter-btn"
                         data-filter="godot"
-                        data-i18n="pfilter_godot"
+                        aria-pressed="false"
                     >
-                        Godot & C#
+                        <span data-i18n="pfilter_godot">Godot &amp; C#</span>
+                        <span class="filter-count" data-count-for="godot"
+                            >3</span
+                        >
                     </button>
                     <button
+                        type="button"
                         class="project-filter-btn"
                         data-filter="python"
-                        data-i18n="pfilter_python"
+                        aria-pressed="false"
                     >
-                        Python & Outils
+                        <span data-i18n="pfilter_python"
+                            >Python &amp; Outils</span
+                        >
+                        <span class="filter-count" data-count-for="python"
+                            >1</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="project-filter-btn"
+                        data-filter="unreal"
+                        aria-pressed="false"
+                    >
+                        <span data-i18n="pfilter_unreal">Unreal Engine</span>
+                        <span class="filter-count" data-count-for="unreal"
+                            >1</span
+                        >
                     </button>
                 </div>
 
-                <!-- FEATURED PROJECT 1: TERRAIN PROCEDURAL GENERATION (Main Project) -->
-                <div class="featured-project reveal-up" data-tech="unity">
-                    <div class="featured-img-container">
-                        <img
-                            src="assets/Projects/Terrain_Procedural/Gameplay.webp"
-                            alt="Génération Procédurale de Terrain 3D"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="featured-content">
-                        <p
-                            class="project-overline"
-                            data-i18n="featured_overline"
+                <div
+                    id="projects-filter-status"
+                    class="sr-only"
+                    role="status"
+                ></div>
+
+                <!-- TIER 1: FEATURED PROJECTS (Grands Plans) -->
+                <div class="featured-projects-list" id="featured-projects-list">
+                    <!-- FEATURED 1: TERRAIN PROCEDURAL GENERATION -->
+                    <article
+                        class="featured-project reveal-up"
+                        data-tech="unity"
+                        data-project-id="terrain"
+                    >
+                        <button
+                            type="button"
+                            class="featured-media-btn"
+                            data-open-project="terrain"
+                            aria-label="Ouvrir l'étude de cas : Génération Procédurale 3D"
                         >
-                            Featured Project
-                        </p>
-                        <h3 class="project-title" data-i18n="p_terrain_title">
-                            Génération Procédurale 3D
-                        </h3>
-                        <div class="project-description">
-                            <p data-i18n="p_terrain_desc">
+                            <img
+                                src="assets/Projects/Terrain_Procedural/Gameplay.webp"
+                                alt="Capture temps réel du générateur de terrain procédural 3D sous Unity 6"
+                                width="1200"
+                                height="540"
+                                loading="lazy"
+                            />
+                            <span class="media-engine-badge">Unity 6 · URP</span>
+                            <span
+                                class="media-expand-hint"
+                                data-i18n="open_case_study"
+                                >Voir la fiche</span
+                            >
+                        </button>
+
+                        <div class="featured-content">
+                            <div class="project-meta-row">
+                                <span
+                                    class="project-overline"
+                                    data-i18n="featured_overline"
+                                    >Projet Phare</span
+                                >
+                                <span
+                                    class="project-role-pill"
+                                    data-i18n="role_solo_tools"
+                                    >Solo · Gameplay &amp; Tools</span
+                                >
+                            </div>
+
+                            <h3 class="project-title" data-i18n="p_terrain_title">
+                                Génération Procédurale 3D
+                            </h3>
+
+                            <p
+                                class="project-description"
+                                data-i18n="p_terrain_desc"
+                            >
                                 Générateur de terrain 3D procédural et modulaire
                                 temps réel développé sous
-                                <strong>Unity 6 (URP)</strong> en C#.
-                                Implémentation d'un bruit de Perlin fractal
-                                multi-octaves (<strong>fBm</strong> : octaves,
-                                persistance, lacunarité), remapping d'élévation
+                                <strong>Unity 6 (URP)</strong> en C#. Bruit de
+                                Perlin fractal multi-octaves
+                                (<strong>fBm</strong>), remapping d'élévation
                                 non-linéaire par
-                                <strong>AnimationCurve</strong>, baking
-                                dynamique de textures de biomes (eau, sable,
-                                roche, neige) et génération de maillage 3D temps
-                                réel (<strong>MeshData</strong>) avec
-                                <strong>MeshCollider</strong> dynamique et
+                                <strong>AnimationCurve</strong>, baking de
+                                biomes et synthèse de maillage 3D temps réel
+                                (<strong>MeshData</strong>) avec
                                 <strong>Custom Editor</strong> interactif.
                             </p>
-                        </div>
-                        <ul class="project-tech-list">
-                            <li>Unity 6 & C#</li>
-                            <li>Fractal Perlin Noise (fBm)</li>
-                            <li>Procedural 3D Mesh</li>
-                            <li>Biome Texture Baking</li>
-                            <li>Custom Editor Tooling</li>
-                            <li>URP</li>
-                        </ul>
-                        <div class="project-links">
-                            <a
-                                href="https://github.com/crocs-rouges/Terrain-Procedural-Generation"
-                                target="_blank"
-                                aria-label="GitHub Repository"
-                                ><i data-feather="github"></i
-                            ></a>
-                            <a
-                                href="https://youtu.be/VFNAJGFIzn0"
-                                target="_blank"
-                                aria-label="YouTube Devlog"
-                                ><i data-feather="youtube"></i
-                            ></a>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- FEATURED PROJECT 2: RIDER SKATE (Promoted to Featured) -->
-                <div class="featured-project alt reveal-up" data-tech="unity">
-                    <div class="featured-img-container">
-                        <img
-                            src="assets/Projects/Rider_Skate/Gameplay.webp"
-                            alt="Rider Skate Arcade"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="featured-content">
-                        <p
-                            class="project-overline"
-                            data-i18n="featured_overline"
+                            <ul class="project-highlights">
+                                <li data-i18n="p_terrain_hl1">
+                                    Perlin fBm : octaves, persistance &amp;
+                                    lacunarité
+                                </li>
+                                <li data-i18n="p_terrain_hl2">
+                                    MeshData + MeshCollider générés à la volée
+                                </li>
+                                <li data-i18n="p_terrain_hl3">
+                                    Baking de textures biomes (eau, sable,
+                                    roche, neige)
+                                </li>
+                            </ul>
+
+                            <ul class="project-tech-list">
+                                <li>Unity 6 &amp; C#</li>
+                                <li>fBm Noise</li>
+                                <li>Procedural Mesh</li>
+                                <li>Custom Editor</li>
+                                <li>URP</li>
+                            </ul>
+
+                            <div class="project-actions">
+                                <button
+                                    type="button"
+                                    class="btn-case-study"
+                                    data-open-project="terrain"
+                                >
+                                    <span data-i18n="btn_project_details"
+                                        >Étude de cas</span
+                                    >
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                                <div class="project-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/Terrain-Procedural-Generation"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — Génération Procédurale 3D"
+                                        ><i
+                                            data-feather="github"
+                                            aria-hidden="true"
+                                        ></i
+                                    ></a>
+                                    <a
+                                        href="https://youtu.be/VFNAJGFIzn0"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Devlog YouTube — Génération Procédurale 3D"
+                                        ><i
+                                            data-feather="youtube"
+                                            aria-hidden="true"
+                                        ></i
+                                    ></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FEATURED 2: RIDER SKATE -->
+                    <article
+                        class="featured-project alt reveal-up"
+                        data-tech="unity"
+                        data-project-id="rider"
+                    >
+                        <button
+                            type="button"
+                            class="featured-media-btn"
+                            data-open-project="rider"
+                            aria-label="Ouvrir l'étude de cas : Rider Skate"
                         >
-                            Featured Project
-                        </p>
-                        <h3 class="project-title" data-i18n="p_rider_title">
-                            Rider Skate
-                        </h3>
-                        <div class="project-description">
-                            <p data-i18n="p_rider_desc">
+                            <img
+                                src="assets/Projects/Rider_Skate/Gameplay.webp"
+                                alt="Capture de gameplay de Rider Skate avec grind électrique sur câbles"
+                                width="1200"
+                                height="754"
+                                loading="lazy"
+                            />
+                            <span class="media-engine-badge">Unity 6 · 2.5D</span>
+                            <span
+                                class="media-expand-hint"
+                                data-i18n="open_case_study"
+                                >Voir la fiche</span
+                            >
+                        </button>
+
+                        <div class="featured-content">
+                            <div class="project-meta-row">
+                                <span
+                                    class="project-overline"
+                                    data-i18n="featured_overline"
+                                    >Projet Phare</span
+                                >
+                                <span
+                                    class="project-role-pill"
+                                    data-i18n="role_solo_physics"
+                                    >Solo · Physics &amp; Architecture</span
+                                >
+                            </div>
+
+                            <h3 class="project-title" data-i18n="p_rider_title">
+                                Rider Skate
+                            </h3>
+
+                            <p
+                                class="project-description"
+                                data-i18n="p_rider_desc"
+                            >
                                 Runner arcade mobile 2.5D combinant physique 2D
                                 déterministe et rendu 3D dynamique (URP).
                                 Architecture en
                                 <strong>State Machine</strong> et approche
                                 <strong>Data-Driven</strong>
-                                (ScriptableObjects). Simulation custom :
-                                accélération tangentielle locale, force
-                                vectorielle <strong>Ground Stick</strong> pour
-                                l'adhérence aux loopings, grinds magnétiques sur
-                                <strong>Splines Bézier</strong> avec
-                                <strong>Pumping</strong>, réceptions
-                                <strong>Perfect Stomp</strong> (&plusmn;5&deg;)
-                                et système de
-                                <strong>Quêtes Procédurales</strong> avec
-                                persistance.
+                                (ScriptableObjects) avec simulation custom
+                                d'adhérence aux loopings, grinds sur splines et
+                                système de quêtes persistant.
                             </p>
-                        </div>
-                        <ul class="project-tech-list">
-                            <li>Unity 6 & C#</li>
-                            <li>Hybrid 2.5D Physics</li>
-                            <li>State Machine</li>
-                            <li>Bézier Grinds & Pumping</li>
-                            <li>Ground Stick & Stomp</li>
-                            <li>Quest & Save System</li>
-                        </ul>
-                        <div class="project-links">
-                            <a
-                                href="https://github.com/crocs-rouges/Rider-Skate"
-                                target="_blank"
-                                aria-label="GitHub Link"
-                                ><i data-feather="github"></i
-                            ></a>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- FEATURED PROJECT 3: SHMUP -->
-                <div class="featured-project reveal-up" data-tech="godot">
-                    <div class="featured-img-container">
-                        <img
-                            src="assets/Projects/SHMUP/special feature.webp"
-                            alt="AEGIS OVERDRIVE"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="featured-content">
-                        <p
-                            class="project-overline"
-                            data-i18n="featured_overline"
+                            <ul class="project-highlights">
+                                <li data-i18n="p_rider_hl1">
+                                    Force vectorielle Ground Stick pour les
+                                    loopings
+                                </li>
+                                <li data-i18n="p_rider_hl2">
+                                    Grinds magnétiques sur Splines Bézier +
+                                    Pumping
+                                </li>
+                                <li data-i18n="p_rider_hl3">
+                                    Réceptions Perfect Stomp (±5°) &amp; Quêtes
+                                    procédurales
+                                </li>
+                            </ul>
+
+                            <ul class="project-tech-list">
+                                <li>Unity 6 &amp; C#</li>
+                                <li>Hybrid 2.5D Physics</li>
+                                <li>State Machine</li>
+                                <li>Bézier Splines</li>
+                                <li>ScriptableObjects</li>
+                            </ul>
+
+                            <div class="project-actions">
+                                <button
+                                    type="button"
+                                    class="btn-case-study"
+                                    data-open-project="rider"
+                                >
+                                    <span data-i18n="btn_project_details"
+                                        >Étude de cas</span
+                                    >
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                                <div class="project-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/Rider-Skate"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — Rider Skate"
+                                        ><i
+                                            data-feather="github"
+                                            aria-hidden="true"
+                                        ></i
+                                    ></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- FEATURED 3: AEGIS OVERDRIVE (SHMUP) -->
+                    <article
+                        class="featured-project reveal-up"
+                        data-tech="godot"
+                        data-project-id="shmup"
+                    >
+                        <button
+                            type="button"
+                            class="featured-media-btn"
+                            data-open-project="shmup"
+                            aria-label="Ouvrir l'étude de cas : AEGIS OVERDRIVE (SHMUP)"
                         >
-                            Featured Project
-                        </p>
-                        <h3 class="project-title" data-i18n="p_shmup_title">
-                            AEGIS OVERDRIVE (SHMUP)
-                        </h3>
-                        <div class="project-description">
-                            <p data-i18n="p_shmup_desc">
+                            <img
+                                src="assets/Projects/SHMUP/special feature.webp"
+                                alt="Capture de gameplay d'AEGIS OVERDRIVE montrant un rayon laser et la bombe intelligente"
+                                width="1200"
+                                height="675"
+                                loading="lazy"
+                            />
+                            <span class="media-engine-badge">Godot · C#</span>
+                            <span
+                                class="media-expand-hint"
+                                data-i18n="open_case_study"
+                                >Voir la fiche</span
+                            >
+                        </button>
+
+                        <div class="featured-content">
+                            <div class="project-meta-row">
+                                <span
+                                    class="project-overline"
+                                    data-i18n="featured_overline"
+                                    >Projet Phare</span
+                                >
+                                <span
+                                    class="project-role-pill"
+                                    data-i18n="role_gamefeel"
+                                    >Gameplay &amp; Game Feel</span
+                                >
+                            </div>
+
+                            <h3 class="project-title" data-i18n="p_shmup_title">
+                                AEGIS OVERDRIVE (SHMUP)
+                            </h3>
+
+                            <p
+                                class="project-description"
+                                data-i18n="p_shmup_desc"
+                            >
                                 Shoot 'em up développé sur Godot en C# avec une
                                 architecture rigoureuse basée sur le
                                 <strong>Command Pattern</strong>. Focus majeur
                                 sur le <strong>Game Feel</strong> et la
                                 <strong>Juiciness</strong> :
                                 <em>Hit Stop</em> dynamique sur impact,
-                                secousses d'écran adaptatives, patterns de tirs
-                                rythmés et pooling d'entités sans GC.
+                                secousses d'écran adaptatives et pooling
+                                d'entités sans GC.
                             </p>
+
+                            <ul class="project-highlights">
+                                <li data-i18n="p_shmup_hl1">
+                                    Architecture Command Pattern découplée
+                                </li>
+                                <li data-i18n="p_shmup_hl2">
+                                    Hit Stop dynamique &amp; Screen Shake
+                                    proportionnel
+                                </li>
+                                <li data-i18n="p_shmup_hl3">
+                                    Patterns de tirs rythmés &amp; Object
+                                    Pooling zéro-GC
+                                </li>
+                            </ul>
+
+                            <ul class="project-tech-list">
+                                <li>Godot &amp; C#</li>
+                                <li>Command Pattern</li>
+                                <li>Hit Stop &amp; Shake</li>
+                                <li>Object Pooling</li>
+                            </ul>
+
+                            <div class="project-actions">
+                                <button
+                                    type="button"
+                                    class="btn-case-study"
+                                    data-open-project="shmup"
+                                >
+                                    <span data-i18n="btn_project_details"
+                                        >Étude de cas</span
+                                    >
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                                <div class="project-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/SHMUP"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — AEGIS OVERDRIVE"
+                                        ><i
+                                            data-feather="github"
+                                            aria-hidden="true"
+                                        ></i
+                                    ></a>
+                                    <a
+                                        href="https://youtu.be/PX2R_gI4D14"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Walkthrough YouTube — AEGIS OVERDRIVE"
+                                        ><i
+                                            data-feather="youtube"
+                                            aria-hidden="true"
+                                        ></i
+                                    ></a>
+                                </div>
+                            </div>
                         </div>
-                        <ul class="project-tech-list">
-                            <li>Godot & C#</li>
-                            <li>Game Feel & Juiciness</li>
-                            <li>Hit Stop & Screen Shake</li>
-                            <li>Command Pattern</li>
-                        </ul>
-                        <div class="project-links">
-                            <a
-                                href="https://github.com/crocs-rouges/SHMUP"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub Repository"
-                                ><i data-feather="github"></i
-                            ></a>
-                            <a
-                                href="https://youtu.be/PX2R_gI4D14"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="YouTube Walkthrough"
-                                ><i data-feather="youtube"></i
-                            ></a>
-                        </div>
+                    </article>
+                </div>
+
+                <!-- TIER 2: SECONDARY PROJECTS (Petits Plans / Mini-Showcase Cards) -->
+                <div
+                    class="secondary-projects-block"
+                    id="secondary-projects-block"
+                >
+                    <h3
+                        class="subsection-heading reveal-up"
+                        data-i18n="other_projects_title"
+                    >
+                        Autres projets &amp; prototypes
+                    </h3>
+
+                    <div class="projects-grid">
+                        <!-- ZELDA -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="unity"
+                            data-project-id="zelda"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="zelda"
+                                aria-label="Ouvrir les détails : Remake Zelda"
+                            >
+                                <img
+                                    src="assets/Projects/Zelda_LA_Unity/Gameplay.webp"
+                                    alt="Capture de gameplay du Remake Zelda sous Unity"
+                                    width="1200"
+                                    height="675"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Unity · C#</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_zelda_title"
+                                >
+                                    Remake Zelda
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_zelda_desc"
+                                >
+                                    Refactor solo sur Unity : State Machine
+                                    joueur/combat, Stateless Behavior Tree pour
+                                    l'IA ennemie et persistance chiffrée via
+                                    IDataPersistence.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li>State Machine</li>
+                                    <li>Behavior Tree</li>
+                                    <li>IDataPersistence</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="zelda"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Profil GitHub — Remake Zelda"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                        <a
+                                            href="https://youtu.be/oznwVu8Eul4"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Devlog YouTube — Remake Zelda"
+                                            ><i
+                                                data-feather="youtube"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- SOKOBAN -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="godot"
+                            data-project-id="sokoban"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="sokoban"
+                                aria-label="Ouvrir les détails : SOKOBAN (Fake 3D in 2D)"
+                            >
+                                <img
+                                    src="assets/Projects/SOKOBAN/TitleCard.webp"
+                                    alt="Écran titre de SOKOBAN version casino"
+                                    width="1200"
+                                    height="750"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Godot · C#</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_sokoban_title"
+                                >
+                                    SOKOBAN (Fake 3D in 2D)
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_sokoban_desc"
+                                >
+                                    Réinterprétation casino de Sokoban : dé
+                                    roulant en physique discrète, Command
+                                    Pattern (Undo/Redo illimité) et pathfinding
+                                    A*.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li>Command Pattern</li>
+                                    <li>A* Pathfinding</li>
+                                    <li>Game Feel</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="sokoban"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges/SOKOBAN-basic-prototype"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Code GitHub — SOKOBAN"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- MOBILE OFG -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="godot"
+                            data-project-id="ofg"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="ofg"
+                                aria-label="Ouvrir les détails : Mobile Mini Game OFG"
+                            >
+                                <img
+                                    src="assets/Projects/One_Button_Game/Gameplay.webp"
+                                    alt="Capture de gameplay de Mobile Mini Game OFG"
+                                    width="1080"
+                                    height="1440"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Godot · C#</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_mobile_title"
+                                >
+                                    Mobile Mini Game OFG
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_mobile_desc"
+                                >
+                                    One Finger Game multijoueur local (2 joueurs
+                                    sur un seul écran). Systèmes polaires et
+                                    trigonométrie appliquée pour des
+                                    interactions tactiles fluides.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li data-i18n="tag_polar">
+                                        Systèmes Polaires
+                                    </li>
+                                    <li data-i18n="tag_trigo">Trigonométrie</li>
+                                    <li>Local 2P</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="ofg"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges/One-Button-Game"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Code GitHub — Mobile Mini Game OFG"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- UNREAL ENGINE -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="unreal"
+                            data-project-id="unreal"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="unreal"
+                                aria-label="Ouvrir les détails : Unreal Engine Project"
+                            >
+                                <img
+                                    src="assets/Projects/Proto_Zelda_Unreal/Project_Screen.webp"
+                                    alt="Prototype 3D Unreal Engine avec mécanique d'escalade"
+                                    width="1200"
+                                    height="531"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Unreal · BP</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_unreal_title"
+                                >
+                                    Unreal Engine Project
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_unreal_desc_short"
+                                >
+                                    Prototypage de mécaniques 3D : système de
+                                    santé modulaire et escalade procédurale via
+                                    les Blueprints d'Unreal Engine.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li>Unreal Engine</li>
+                                    <li>Blueprints</li>
+                                    <li>Climbing System</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="unreal"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Profil GitHub — Unreal Engine Project"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- SHORT CREATION -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="python"
+                            data-project-id="short"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="short"
+                                aria-label="Ouvrir les détails : Short Création"
+                            >
+                                <img
+                                    src="assets/Projects/Short_Creation/Video_Clipper_Pro.webp"
+                                    alt="Interface de l'outil Short Création Video Clipper Pro"
+                                    width="889"
+                                    height="822"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Python · CUDA</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_short_title"
+                                >
+                                    Short Création
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_short_desc"
+                                >
+                                    Outil de production vidéo automatisé
+                                    découpant des formats longs en 9:16.
+                                    Pipeline accéléré par GPU NVIDIA (CUDA),
+                                    multiprocessing et GUI Tkinter.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li>Python</li>
+                                    <li>NVIDIA CUDA</li>
+                                    <li>Multiprocessing</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="short"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges/Video-Clipper-Pro"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Code GitHub — Short Création"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- ISART SUMMER SCHOOL -->
+                        <article
+                            class="showcase-card reveal-up"
+                            data-tech="unity"
+                            data-project-id="isart"
+                        >
+                            <button
+                                type="button"
+                                class="showcase-thumb-btn"
+                                data-open-project="isart"
+                                aria-label="Ouvrir les détails : ISART Summer School Project"
+                            >
+                                <img
+                                    src="assets/Projects/Isart_Summer/Gameplay.webp"
+                                    alt="Capture de gameplay du jeu 2D top-down ISART Summer School"
+                                    width="1200"
+                                    height="680"
+                                    loading="lazy"
+                                />
+                                <span class="thumb-badge">Unity · 2D</span>
+                            </button>
+                            <div class="showcase-body">
+                                <h4
+                                    class="showcase-title"
+                                    data-i18n="p_isart_title"
+                                >
+                                    ISART Summer School Project
+                                </h4>
+                                <p
+                                    class="showcase-desc"
+                                    data-i18n="p_isart_desc1"
+                                >
+                                    Jeu d'action top-down 2D réalisé sous Unity
+                                    : combat projectiles/arc, gestion de vagues
+                                    d'ennemis et State Machine de pattern de
+                                    boss.
+                                </p>
+                                <ul class="showcase-tech">
+                                    <li>Unity</li>
+                                    <li>Visual Scripting</li>
+                                    <li>Boss AI Pattern</li>
+                                </ul>
+                                <div class="showcase-footer">
+                                    <button
+                                        type="button"
+                                        class="btn-card-details"
+                                        data-open-project="isart"
+                                    >
+                                        <span data-i18n="btn_details_short"
+                                            >Détails</span
+                                        >
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <div class="showcase-links">
+                                        <a
+                                            href="https://github.com/crocs-rouges"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label="Profil GitHub — ISART Summer School Project"
+                                            ><i
+                                                data-feather="github"
+                                                aria-hidden="true"
+                                            ></i
+                                        ></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
 
-                <!-- OTHER PROJECTS (Folder Grid) -->
-                <div class="projects-grid stagger-container">
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="unity"
-                        style="transition-delay: 0.1s"
+                <!-- Empty state (resilience) -->
+                <div
+                    class="projects-empty-state"
+                    id="projects-empty-state"
+                    hidden
+                >
+                    <p data-i18n="projects_empty">
+                        Aucun projet ne correspond à ce filtre.
+                    </p>
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="reset-project-filters"
+                        data-i18n="reset_filters"
                     >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/Zelda_LA_Unity/Gameplay.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                                <a
-                                    href="https://youtu.be/oznwVu8Eul4"
-                                    target="_blank"
-                                    aria-label="YouTube Devlog"
-                                    ><i data-feather="youtube"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_zelda_title">
-                            Remake Zelda
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_zelda_desc">
-                                Refactor solo sur Unity avec une architecture
-                                robuste : <strong>State Machine</strong> pour le
-                                joueur et le combat,
-                                <strong>Stateless Behavior Tree</strong> pour
-                                l'IA ennemie, et contrat
-                                <strong>IDataPersistence</strong> avec
-                                persistance chiffrée sur disque. Inventaire
-                                scriptable et caméra de Koholint.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Unity & C#</li>
-                            <li>Stateless Behavior Tree</li>
-                            <li>State Machine</li>
-                            <li>IDataPersistence</li>
-                        </ul>
-                    </div>
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="godot"
-                        style="transition-delay: 0.2s"
-                    >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/SOKOBAN/TitleCard.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges/SOKOBAN-basic-prototype"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_sokoban_title">
-                            SOKOBAN (GDP1)
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_sokoban_desc">
-                                Réinterprétation casino de Sokoban. Mécanique de
-                                dé roulant avec physique discrète, architecture
-                                rigoureuse via
-                                <strong>Command Pattern</strong> (Undo/Redo
-                                illimité), pathfinding <strong>A*</strong> et
-                                feedbacks visuels satisfaisants.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Godot & C#</li>
-                            <li>Command Pattern</li>
-                            <li>A* Pathfinding</li>
-                            <li>Game Feel</li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="godot"
-                        style="transition-delay: 0.3s"
-                    >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/One_Button_Game/Gameplay.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges/One-Button-Game"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_mobile_title">
-                            Mobile Mini Game OFG
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_mobile_desc">
-                                One Finger Game multijoueur local (2 joueurs sur
-                                un seul écran tactile). Conception mathématique
-                                avec <strong>Systèmes Polaires</strong> et
-                                <strong>Trigonométrie appliquée</strong> pour
-                                des interactions physiques fluides.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Godot & C#</li>
-                            <li>Systèmes Polaires</li>
-                            <li>Trigonométrie</li>
-                            <li>Local 2P</li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="other"
-                        style="transition-delay: 0.4s"
-                    >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/Proto_Zelda_Unreal/Project_Screen.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_unreal_title">
-                            Unreal Engine Project
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_unreal_desc_short">
-                                Prototypage de mécaniques 3D : système de santé
-                                modulaire et mécanique d'escalade procédurale
-                                via les Blueprints d'Unreal Engine.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Unreal Engine</li>
-                            <li>Blueprints</li>
-                            <li>Climbing System</li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="python"
-                        style="transition-delay: 0.5s"
-                    >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/Short_Creation/Video_Clipper_Pro.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges/Video-Clipper-Pro"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_short_title">
-                            Short Création
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_short_desc">
-                                Outil de production vidéo automatisé découpant
-                                des formats longs en 9/16 pour YouTube Shorts /
-                                TikTok. Pipeline accéléré par
-                                <strong>GPU NVIDIA (CUDA)</strong>,
-                                multiprocessing et interface Tkinter.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Python</li>
-                            <li>NVIDIA CUDA</li>
-                            <li>Multiprocessing</li>
-                            <li>Tkinter GUI</li>
-                        </ul>
-                    </div>
-
-                    <div
-                        class="folder-card stagger-item"
-                        data-tech="unity"
-                        style="transition-delay: 0.6s"
-                    >
-                        <div
-                            class="folder-bg"
-                            style="
-                                background-image: url(&quot;assets/Projects/Isart_Summer/Gameplay.webp&quot;);
-                            "
-                        ></div>
-                        <div class="folder-header">
-                            <div class="folder-icon">
-                                <i data-feather="folder"></i>
-                            </div>
-                            <div class="folder-links">
-                                <a
-                                    href="https://github.com/crocs-rouges"
-                                    target="_blank"
-                                    aria-label="GitHub Repository"
-                                    ><i data-feather="github"></i
-                                ></a>
-                            </div>
-                        </div>
-                        <h3 class="folder-title" data-i18n="p_isart_title">
-                            ISART Summer School Project
-                        </h3>
-                        <div class="folder-desc">
-                            <p data-i18n="p_isart_desc1">
-                                Jeu d'action top-down 2D réalisé sous Unity.
-                                Système de combat projectiles/arc, gestion de
-                                vagues d'ennemis et State Machine de pattern de
-                                boss.
-                            </p>
-                        </div>
-                        <ul class="folder-tech">
-                            <li>Unity</li>
-                            <li>Visual Scripting</li>
-                            <li>Boss AI Pattern</li>
-                        </ul>
-                    </div>
+                        Afficher tous les projets
+                    </button>
                 </div>
             </section>
 
             <!-- VIDEO GALLERY -->
             <section class="section" id="video">
                 <h2 class="numbered-heading reveal-up">
-                    <span class="slash">/</span>
-                    <span data-i18n="video_title">video gallery</span>
+                    <span class="slash" aria-hidden="true">/</span>
+                    <span data-i18n="video_title">vidéos &amp; devlogs</span>
                 </h2>
-                <p
-                    style="
-                        margin-top: -20px;
-                        margin-bottom: 40px;
-                        color: var(--slate);
-                        font-size: 1.1rem;
-                        max-width: 600px;
-                    "
-                    data-i18n="video_desc"
-                >
-                    My video edits, motion design, and gameplay trailers.
+                <p class="section-intro reveal-up" data-i18n="video_desc">
+                    Mes devlogs techniques, walkthroughs de gameplay et montages
+                    vidéo.
                 </p>
-                <div class="video-grid stagger-container">
-                    <div
-                        class="video-card stagger-item"
-                        style="transition-delay: 0.1s"
+
+                <div class="video-grid">
+                    <button
+                        type="button"
+                        class="video-card reveal-up"
                         data-type="youtube"
+                        data-title-key="v_terrain_title"
                         data-src="https://www.youtube.com/embed/VFNAJGFIzn0?autoplay=1"
                     >
-                        <div
-                            class="video-placeholder"
-                            style="
-                                background-image: url(&quot;https://img.youtube.com/vi/VFNAJGFIzn0/maxresdefault.jpg&quot;);
-                                background-size: cover;
-                                background-position: center;
-                            "
-                        >
-                            <i data-feather="play-circle"></i>
+                        <div class="video-thumb">
+                            <img
+                                src="https://img.youtube.com/vi/VFNAJGFIzn0/maxresdefault.jpg"
+                                alt="Miniature du devlog Générateur de Monde 3D sous Unity"
+                                width="1280"
+                                height="720"
+                                loading="lazy"
+                            />
+                            <span class="video-type-badge" data-i18n="v_badge_devlog"
+                                >Devlog</span
+                            >
+                            <span class="play-badge" aria-hidden="true">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="22"
+                                    height="22"
+                                    fill="currentColor"
+                                >
+                                    <polygon points="6 4 20 12 6 20 6 4" />
+                                </svg>
+                            </span>
                         </div>
                         <div class="video-info">
                             <h3 data-i18n="v_terrain_title">
@@ -969,22 +1623,36 @@
                                 terrain procédural temps réel sous Unity 6.
                             </p>
                         </div>
-                    </div>
-                    <div
-                        class="video-card stagger-item"
-                        style="transition-delay: 0.2s"
+                    </button>
+
+                    <button
+                        type="button"
+                        class="video-card reveal-up"
                         data-type="youtube"
+                        data-title-key="v_trailer1_title"
                         data-src="https://www.youtube.com/embed/oznwVu8Eul4?autoplay=1"
                     >
-                        <div
-                            class="video-placeholder"
-                            style="
-                                background-image: url(&quot;https://img.youtube.com/vi/oznwVu8Eul4/maxresdefault.jpg&quot;);
-                                background-size: cover;
-                                background-position: center;
-                            "
-                        >
-                            <i data-feather="play-circle"></i>
+                        <div class="video-thumb">
+                            <img
+                                src="https://img.youtube.com/vi/oznwVu8Eul4/maxresdefault.jpg"
+                                alt="Miniature du devlog Zelda Remake sous Unity"
+                                width="1280"
+                                height="720"
+                                loading="lazy"
+                            />
+                            <span class="video-type-badge" data-i18n="v_badge_devlog"
+                                >Devlog</span
+                            >
+                            <span class="play-badge" aria-hidden="true">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="22"
+                                    height="22"
+                                    fill="currentColor"
+                                >
+                                    <polygon points="6 4 20 12 6 20 6 4" />
+                                </svg>
+                            </span>
                         </div>
                         <div class="video-info">
                             <h3 data-i18n="v_trailer1_title">
@@ -995,22 +1663,36 @@
                                 Link's Awakening sur Unity.
                             </p>
                         </div>
-                    </div>
-                    <div
-                        class="video-card stagger-item"
-                        style="transition-delay: 0.3s"
+                    </button>
+
+                    <button
+                        type="button"
+                        class="video-card reveal-up"
                         data-type="youtube"
+                        data-title-key="v_trailer2_title"
                         data-src="https://www.youtube.com/embed/stYrd2LLf94?autoplay=1"
                     >
-                        <div
-                            class="video-placeholder"
-                            style="
-                                background-image: url(&quot;https://img.youtube.com/vi/stYrd2LLf94/maxresdefault.jpg&quot;);
-                                background-size: cover;
-                                background-position: center;
-                            "
-                        >
-                            <i data-feather="play-circle"></i>
+                        <div class="video-thumb">
+                            <img
+                                src="https://img.youtube.com/vi/stYrd2LLf94/maxresdefault.jpg"
+                                alt="Miniature du montage Best Of REPO"
+                                width="1280"
+                                height="720"
+                                loading="lazy"
+                            />
+                            <span class="video-type-badge" data-i18n="v_badge_edit"
+                                >Montage</span
+                            >
+                            <span class="play-badge" aria-hidden="true">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="22"
+                                    height="22"
+                                    fill="currentColor"
+                                >
+                                    <polygon points="6 4 20 12 6 20 6 4" />
+                                </svg>
+                            </span>
                         </div>
                         <div class="video-info">
                             <h3 data-i18n="v_trailer2_title">Best Of REPO</h3>
@@ -1019,382 +1701,564 @@
                                 amis sur REPO.
                             </p>
                         </div>
-                    </div>
-                    <div
-                        class="video-card stagger-item"
-                        style="transition-delay: 0.4s"
+                    </button>
+
+                    <button
+                        type="button"
+                        class="video-card reveal-up"
                         data-type="youtube"
+                        data-title-key="v_shmup_title"
                         data-src="https://www.youtube.com/embed/PX2R_gI4D14?autoplay=1"
                     >
-                        <div
-                            class="video-placeholder"
-                            style="
-                                background-image: url(&quot;https://img.youtube.com/vi/PX2R_gI4D14/maxresdefault.jpg&quot;);
-                                background-size: cover;
-                                background-position: center;
-                            "
-                        >
-                            <i data-feather="play-circle"></i>
+                        <div class="video-thumb">
+                            <img
+                                src="https://img.youtube.com/vi/PX2R_gI4D14/maxresdefault.jpg"
+                                alt="Miniature du walkthrough SHMUP Aegis Overdrive"
+                                width="1280"
+                                height="720"
+                                loading="lazy"
+                            />
+                            <span
+                                class="video-type-badge"
+                                data-i18n="v_badge_walkthrough"
+                                >Walkthrough</span
+                            >
+                            <span class="play-badge" aria-hidden="true">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    width="22"
+                                    height="22"
+                                    fill="currentColor"
+                                >
+                                    <polygon points="6 4 20 12 6 20 6 4" />
+                                </svg>
+                            </span>
                         </div>
                         <div class="video-info">
                             <h3 data-i18n="v_shmup_title">SHMUP Walkthrough</h3>
                             <p data-i18n="v_shmup_desc">
-                                Aperçu complet du gameplay de Aegis Overdrive.
+                                Aperçu complet du gameplay d'Aegis Overdrive.
                             </p>
                         </div>
-                    </div>
+                    </button>
                 </div>
             </section>
 
             <!-- ART GALLERY -->
             <section class="section" id="art">
                 <h2 class="numbered-heading reveal-up">
-                    <span class="slash">/</span>
-                    <span data-i18n="art_title">art gallery</span>
+                    <span class="slash" aria-hidden="true">/</span>
+                    <span data-i18n="art_title">galerie visuelle</span>
                 </h2>
-                <p
-                    style="
-                        margin-top: -20px;
-                        margin-bottom: 20px;
-                        color: var(--slate);
-                        font-size: 1.1rem;
-                        max-width: 600px;
-                    "
-                    data-i18n="art_desc"
-                >
-                    A collection of my digital and traditional artwork,
-                    exploring different styles and mediums.
+                <p class="section-intro reveal-up" data-i18n="art_desc">
+                    Une sélection de mes illustrations et photographies —
+                    composition, lumière et atmosphères.
                 </p>
 
-                <div class="gallery-filters reveal-up">
+                <div
+                    class="gallery-filters reveal-up"
+                    role="group"
+                    aria-label="Filtrer la galerie"
+                >
                     <button
+                        type="button"
                         class="filter-btn active"
                         data-filter="all"
-                        data-i18n="filter_all"
+                        aria-pressed="true"
                     >
-                        Tout
+                        <span data-i18n="filter_all">Tout</span>
+                        <span class="filter-count">25</span>
                     </button>
                     <button
+                        type="button"
                         class="filter-btn"
                         data-filter="art"
-                        data-i18n="filter_art"
+                        aria-pressed="false"
                     >
-                        Dessin
+                        <span data-i18n="filter_art">Dessin</span>
+                        <span class="filter-count">4</span>
                     </button>
                     <button
+                        type="button"
                         class="filter-btn"
                         data-filter="photo"
-                        data-i18n="filter_photo"
+                        aria-pressed="false"
                     >
-                        Photographie
+                        <span data-i18n="filter_photo">Photographie</span>
+                        <span class="filter-count">21</span>
                     </button>
                 </div>
 
-                <div
-                    class="gallery-grid stagger-container"
-                    id="art-gallery-grid"
-                >
-                    <!-- Artwork -->
-                    <div
-                        class="gallery-card stagger-item"
+                <div class="gallery-grid" id="art-gallery-grid">
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.1s"
+                        data-caption-fr="Ambiance urbaine"
+                        data-caption-en="Urban atmosphere"
                     >
                         <img
                             src="assets/Art/City.webp"
-                            alt="City"
+                            alt="Ambiance urbaine"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption">Ambiance urbaine</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.2s"
+                        data-caption-fr="Fort Boyard au large"
+                        data-caption-en="Fort Boyard at sea"
                     >
                         <img
                             src="assets/Art/Fort Boyard.webp"
-                            alt="Fort Boyard"
+                            alt="Fort Boyard au large"
+                            width="1200"
+                            height="900"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Fort Boyard au large</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="art"
-                        style="transition-delay: 0.3s"
+                        data-caption-fr="Illustration — Gwen"
+                        data-caption-en="Illustration — Gwen"
                     >
                         <img
                             src="assets/Art/Gwen@0,25x.webp"
-                            alt="Gwen"
+                            alt="Illustration — Gwen"
+                            width="1200"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Illustration — Gwen</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.4s"
+                        data-caption-fr="Architecture &amp; lumière"
+                        data-caption-en="Architecture &amp; light"
                     >
                         <img
                             src="assets/Art/House.webp"
-                            alt="House"
+                            alt="Architecture et lumière"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Architecture &amp; lumière</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="art"
-                        style="transition-delay: 0.5s"
+                        data-caption-fr="Illustration — Kiara"
+                        data-caption-en="Illustration — Kiara"
                     >
                         <img
                             src="assets/Art/Kiara.webp"
-                            alt="Kiara"
+                            alt="Illustration — Kiara"
+                            width="1200"
+                            height="1472"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Illustration — Kiara</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="art"
-                        style="transition-delay: 0.6s"
+                        data-caption-fr="Illustration — Music Girl"
+                        data-caption-en="Illustration — Music Girl"
                     >
                         <img
                             src="assets/Art/Music_Girl.webp"
-                            alt="Music Girl"
+                            alt="Illustration — Music Girl"
+                            width="1200"
+                            height="1752"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Illustration — Music Girl</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.7s"
-                    >
-                        <img
-                            src="assets/Art/Nature1.webp"
-                            alt="Nature 1"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
-                        data-category="photo"
-                        style="transition-delay: 0.8s"
-                    >
-                        <img
-                            src="assets/Art/Nature2.webp"
-                            alt="Nature 2"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
-                        data-category="photo"
-                        style="transition-delay: 0.9s"
-                    >
-                        <img
-                            src="assets/Art/PC.webp"
-                            alt="PC"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
-                        data-category="art"
-                        style="transition-delay: 1s"
-                    >
-                        <img
-                            src="assets/Art/Walking_Girl.webp"
-                            alt="Walking Girl"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
-                        data-category="photo"
-                        style="transition-delay: 0.1s"
+                        data-caption-fr="Silhouette sur aiguille alpine face aux glaciers"
+                        data-caption-en="Silhouette on an alpine needle facing glaciers"
                     >
                         <img
                             src="assets/Art/Alpine_Peak_Summit.webp"
                             alt="Silhouette sur aiguille alpine face aux glaciers"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Silhouette sur aiguille alpine</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.15s"
+                        data-caption-fr="Glacier et sommet du Mont Blanc"
+                        data-caption-en="Mont Blanc glacier and summit"
                     >
                         <img
                             src="assets/Art/Mont_Blanc_Glacier.webp"
                             alt="Glacier et sommet du Mont Blanc"
+                            width="1600"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Glacier du Mont Blanc</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.2s"
+                        data-caption-fr="Ciel crépusculaire magenta et caténaires de tramway"
+                        data-caption-en="Magenta twilight sky and tramway lines"
                     >
                         <img
                             src="assets/Art/Urban_Sunset_Tracks.webp"
-                            alt="Ciel crépusculaire magenta flamboyant et caténaires de tramway"
+                            alt="Ciel crépusculaire magenta et caténaires de tramway"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Crépuscule urbain magenta</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="art"
+                        data-caption-fr="Illustration — Walking Girl"
+                        data-caption-en="Illustration — Walking Girl"
+                    >
+                        <img
+                            src="assets/Art/Walking_Girl.webp"
+                            alt="Illustration — Walking Girl"
+                            width="1200"
+                            height="1847"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Illustration — Walking Girl</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.25s"
+                        data-caption-fr="Falaises alpines dorées au lever du soleil"
+                        data-caption-en="Golden alpine cliffs at sunrise"
                     >
                         <img
                             src="assets/Art/Golden_Hour_Cliffs.webp"
                             alt="Falaises alpines dorées au lever du soleil"
+                            width="1600"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Falaises alpines dorées</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.3s"
+                        data-caption-fr="Canyon rocheux et puits de lumière"
+                        data-caption-en="Rocky canyon and light shafts"
                     >
                         <img
                             src="assets/Art/Gorges_Canyon.webp"
                             alt="Canyon rocheux et puits de lumière"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Canyon et puits de lumière</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.35s"
+                        data-caption-fr="Crête alpine sous la lueur rose de l'aube"
+                        data-caption-en="Alpine ridge under pink alpenglow"
                     >
                         <img
                             src="assets/Art/Alpenglow_Ridge.webp"
-                            alt="Crête alpine sous lueur rose de l'aube"
+                            alt="Crête alpine sous la lueur rose de l'aube"
+                            width="1600"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Crête sous lueur de l'aube</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.4s"
+                        data-caption-fr="Croissant doré d'éclipse solaire"
+                        data-caption-en="Golden solar eclipse crescent"
                     >
                         <img
                             src="assets/Art/Solar_Eclipse_Crescent.webp"
                             alt="Croissant doré d'éclipse solaire"
+                            width="900"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Éclipse solaire — Croissant</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.45s"
+                        data-caption-fr="Silhouette lointaine du Mont Blanc à l'aube"
+                        data-caption-en="Distant Mont Blanc silhouette at dawn"
                     >
                         <img
                             src="assets/Art/Mont_Blanc_Dawn.webp"
                             alt="Silhouette lointaine du Mont Blanc à l'aube"
+                            width="1600"
+                            height="1361"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Mont Blanc à l'aube</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.5s"
+                        data-caption-fr="Enrochement littoral et cabane de pêche sur pilotis"
+                        data-caption-en="Coastal rocks and fishing hut on stilts"
                     >
                         <img
                             src="assets/Art/Coastal_Fishery.webp"
                             alt="Enrochement littoral et cabane de pêche sur pilotis"
+                            width="1080"
+                            height="1440"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Cabane de pêche côtière</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.1s"
+                        data-caption-fr="Massif du Mont Blanc dans la brume matinale"
+                        data-caption-en="Mont Blanc massif in morning mist"
                     >
                         <img
                             src="assets/Art/Alpine_Mist_Twilight.webp"
                             alt="Massif du Mont Blanc dans la brume matinale"
+                            width="1600"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Brume matinale alpine</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.15s"
+                        data-caption-fr="Fin arc de soleil lors de l'éclipse"
+                        data-caption-en="Thin solar arc during eclipse"
                     >
                         <img
                             src="assets/Art/Solar_Eclipse_Arc.webp"
                             alt="Fin arc de soleil lors de l'éclipse"
+                            width="900"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Éclipse solaire — Arc</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.2s"
+                        data-caption-fr="Panneaux de sentier et col alpin face au Mont Blanc"
+                        data-caption-en="Trail signs at an alpine pass facing Mont Blanc"
                     >
                         <img
                             src="assets/Art/Mountain_Trail_Pass.webp"
-                            alt="Panneaux de sentier et col alpin avec vue sur le Mont Blanc"
+                            alt="Panneaux de sentier et col alpin face au Mont Blanc"
+                            width="1600"
+                            height="1200"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Col alpin — Mont Blanc</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.25s"
+                        data-caption-fr="Nuages crépusculaires dorés au-dessus des arbres"
+                        data-caption-en="Golden twilight clouds above the trees"
                     >
                         <img
                             src="assets/Art/Twilight_Cloudscape.webp"
                             alt="Nuages crépusculaires dorés au-dessus des arbres"
+                            width="1200"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Nuages crépusculaires</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.3s"
+                        data-caption-fr="Éclipse solaire avec halo lumineux"
+                        data-caption-en="Solar eclipse with luminous corona"
                     >
                         <img
                             src="assets/Art/Solar_Eclipse_Corona.webp"
                             alt="Éclipse solaire avec halo lumineux"
+                            width="900"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
-                    <div
-                        class="gallery-card stagger-item"
+                        <span class="gallery-card-caption"
+                            >Éclipse solaire — Couronne</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
                         data-category="photo"
-                        style="transition-delay: 0.35s"
+                        data-caption-fr="Lampadaire urbain éclairé sous ciel bleu profond"
+                        data-caption-en="Lit street lantern under a deep blue sky"
                     >
                         <img
                             src="assets/Art/Urban_Lantern_Blue_Sky.webp"
                             alt="Lampadaire urbain éclairé sous ciel bleu profond"
+                            width="900"
+                            height="1600"
                             class="gallery-img"
                             loading="lazy"
                         />
-                    </div>
+                        <span class="gallery-card-caption"
+                            >Lampadaire &amp; ciel bleu</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
+                        data-caption-fr="Paysage naturel — Étude I"
+                        data-caption-en="Nature landscape — Study I"
+                    >
+                        <img
+                            src="assets/Art/Nature1.webp"
+                            alt="Paysage naturel — Étude I"
+                            width="1200"
+                            height="2661"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption">Nature — Étude I</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
+                        data-caption-fr="Paysage naturel — Étude II"
+                        data-caption-en="Nature landscape — Study II"
+                    >
+                        <img
+                            src="assets/Art/Nature2.webp"
+                            alt="Paysage naturel — Étude II"
+                            width="1200"
+                            height="1600"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Nature — Étude II</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
+                        data-caption-fr="Setup &amp; éclairage PC"
+                        data-caption-en="PC setup &amp; lighting"
+                    >
+                        <img
+                            src="assets/Art/PC.webp"
+                            alt="Setup et éclairage PC"
+                            width="1200"
+                            height="904"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption">Setup PC</span>
+                    </button>
                 </div>
 
                 <div
@@ -1402,6 +2266,7 @@
                     id="gallery-more-container"
                 >
                     <button
+                        type="button"
                         id="gallery-more-btn"
                         class="btn-more interactive"
                         aria-expanded="false"
@@ -1409,21 +2274,37 @@
                         <span class="btn-more-text" data-i18n="art_btn_more"
                             >Voir plus</span
                         >
-                        <i
-                            data-feather="chevron-down"
+                        <span
+                            class="btn-more-count"
+                            id="gallery-more-count"
+                        ></span>
+                        <svg
                             class="btn-more-icon"
-                        ></i>
+                            viewBox="0 0 24 24"
+                            width="18"
+                            height="18"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
                     </button>
                 </div>
             </section>
 
+            <!-- CONTACT -->
             <section class="section reveal-up contact-section" id="contact">
                 <div class="contact-card">
-                    <p class="contact-overline" data-i18n="contact_overline">
-                        04. Et ensuite ?
+                    <p class="contact-overline">
+                        <span class="slash" aria-hidden="true">/</span>
+                        <span data-i18n="contact_overline">contact</span>
                     </p>
                     <div class="availability-badge contact-badge">
-                        <span class="status-pulse"></span>
+                        <span class="status-pulse" aria-hidden="true"></span>
                         <span data-i18n="contact_status"
                             >Stage : 5 Mai – 31 Août • Gameplay Programmer /
                             Tech Designer</span
@@ -1439,27 +2320,73 @@
                         votre projet ou votre équipe.
                     </p>
 
+                    <p class="contact-email-display">
+                        <a href="mailto:romain.chevalier40@gmail.com"
+                            >romain.chevalier40@gmail.com</a
+                        >
+                    </p>
+
                     <div class="contact-actions-primary">
                         <a
                             href="mailto:romain.chevalier40@gmail.com"
                             class="btn-primary interactive"
                         >
-                            <i data-feather="mail"></i>
+                            <i data-feather="mail" aria-hidden="true"></i>
                             <span data-i18n="contact_btn_email"
                                 >M'envoyer un email</span
                             >
                         </a>
+
                         <button
                             id="copy-email-btn"
                             class="btn-secondary interactive"
                             type="button"
                             aria-label="Copier l'adresse email"
+                            data-i18n-aria="copy_email_aria"
                         >
-                            <i data-feather="copy" id="copy-email-icon"></i>
-                            <span id="copy-email-text"
-                                >romain.chevalier40@gmail.com</span
+                            <span class="icon-swap-slot" aria-hidden="true">
+                                <svg
+                                    class="icon-state-off"
+                                    viewBox="0 0 24 24"
+                                    width="16"
+                                    height="16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.75"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="9"
+                                        y="9"
+                                        width="13"
+                                        height="13"
+                                        rx="2"
+                                        ry="2"
+                                    ></rect>
+                                    <path
+                                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                                    ></path>
+                                </svg>
+                                <svg
+                                    class="icon-state-on"
+                                    viewBox="0 0 24 24"
+                                    width="16"
+                                    height="16"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span id="copy-email-text" data-i18n="copy_email_btn"
+                                >Copier l'email</span
                             >
                         </button>
+
                         <a
                             href="assets/CV_Romain_Chevalier.pdf"
                             target="_blank"
@@ -1467,20 +2394,27 @@
                             class="btn-secondary interactive"
                             download="CV_Romain_Chevalier.pdf"
                         >
-                            <i data-feather="file-text"></i>
+                            <i data-feather="file-text" aria-hidden="true"></i>
                             <span data-i18n="btn_download_cv"
-                                >Télécharger mon CV (PDF)</span
+                                >Télécharger mon CV</span
                             >
                         </a>
                     </div>
+
+                    <div
+                        id="copy-email-status"
+                        class="sr-only"
+                        role="status"
+                    ></div>
 
                     <div class="contact-social-links">
                         <a
                             href="tel:+33609134880"
                             class="contact-social-pill interactive"
-                            aria-label="Téléphone"
+                            aria-label="Appeler le 06 09 13 48 80"
+                            data-i18n-aria="phone_aria"
                         >
-                            <i data-feather="phone"></i>
+                            <i data-feather="phone" aria-hidden="true"></i>
                             <span>06 09 13 48 80</span>
                         </a>
                         <a
@@ -1489,7 +2423,7 @@
                             rel="noopener noreferrer"
                             class="contact-social-pill interactive"
                         >
-                            <i data-feather="linkedin"></i>
+                            <i data-feather="linkedin" aria-hidden="true"></i>
                             <span>LinkedIn</span>
                         </a>
                         <a
@@ -1498,7 +2432,7 @@
                             rel="noopener noreferrer"
                             class="contact-social-pill interactive"
                         >
-                            <i data-feather="github"></i>
+                            <i data-feather="github" aria-hidden="true"></i>
                             <span>GitHub</span>
                         </a>
                     </div>
@@ -1506,50 +2440,250 @@
             </section>
         </main>
 
-        <!-- VIDEO MODAL -->
-        <div id="video-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-modal">&times;</span>
-                <div class="modal-video-container">
-                    <!-- Iframe or Video tag injected here -->
+        <!-- SITE FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="footer-copy"
+                        >&copy; 2026 Romain Chevalier</span
+                    >
+                    <span class="footer-sep" aria-hidden="true">·</span>
+                    <span class="footer-tagline" data-i18n="footer_tagline"
+                        >Gameplay Programmer &amp; Game Designer</span
+                    >
+                </div>
+
+                <div class="footer-meta">
+                    <span
+                        class="footer-konami"
+                        title="Konami Code"
+                        aria-label="Easter egg Konami Code"
+                        >↑ ↑ ↓ ↓ ← → ← → B A</span
+                    >
+                    <a
+                        href="#hero"
+                        class="footer-top-link"
+                        data-i18n="back_to_top"
+                        >Haut de page &uarr;</a
+                    >
                 </div>
             </div>
-        </div>
+        </footer>
 
-        <!-- IMAGE LIGHTBOX MODAL -->
-        <div id="image-modal" class="modal" aria-hidden="true" role="dialog">
-            <div class="modal-content modal-image-content">
-                <span class="close-modal" id="close-image-modal">&times;</span>
-                <div class="modal-image-container">
-                    <img id="lightbox-img" src="" alt="" />
-                    <p id="lightbox-caption" class="lightbox-caption"></p>
+        <!-- PROJECT CASE STUDY DIALOG -->
+        <dialog
+            id="project-modal"
+            class="dialog-modal dialog-project"
+            aria-labelledby="pm-title"
+        >
+            <div class="dialog-panel dialog-project-panel">
+                <div class="dialog-header">
+                    <div class="dialog-badges">
+                        <span id="pm-engine" class="media-engine-badge"></span>
+                        <span id="pm-role" class="project-role-pill"></span>
+                    </div>
+                    <button
+                        type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Fermer l'étude de cas"
+                        data-i18n-aria="dialog_close_aria"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="dialog-scroll-body">
+                    <div class="pm-media-wrap" id="pm-media-wrap">
+                        <img id="pm-img" src="" alt="" />
+                    </div>
+
+                    <h2 id="pm-title" class="pm-title"></h2>
+                    <p id="pm-desc" class="pm-desc"></p>
+
+                    <div class="pm-section">
+                        <h3
+                            class="pm-section-title"
+                            data-i18n="pm_architecture_title"
+                        >
+                            Points clés techniques &amp; architecture
+                        </h3>
+                        <ul id="pm-highlights" class="pm-highlights"></ul>
+                    </div>
+
+                    <div class="pm-section">
+                        <h3 class="pm-section-title" data-i18n="pm_stack_title">
+                            Technologies utilisées
+                        </h3>
+                        <ul id="pm-tech" class="pm-tech"></ul>
+                    </div>
+
+                    <div class="pm-actions" id="pm-actions"></div>
                 </div>
             </div>
-        </div>
+        </dialog>
 
-        <!-- ACHIEVEMENT TOAST (Gamification & Konami Easter Egg) -->
+        <!-- VIDEO DIALOG -->
+        <dialog
+            id="video-modal"
+            class="dialog-modal dialog-video"
+            aria-labelledby="vm-title"
+        >
+            <div class="dialog-panel dialog-video-panel">
+                <div class="dialog-header">
+                    <h2 id="vm-title" class="dialog-title"></h2>
+                    <button
+                        type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Fermer la vidéo"
+                        data-i18n-aria="dialog_close_aria"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-video-container" id="modal-video-container">
+                    <!-- Iframe injected here -->
+                </div>
+            </div>
+        </dialog>
+
+        <!-- IMAGE LIGHTBOX DIALOG -->
+        <dialog
+            id="image-modal"
+            class="dialog-modal dialog-lightbox"
+            aria-label="Aperçu de l'image"
+        >
+            <div class="dialog-panel dialog-lightbox-panel">
+                <div class="dialog-header">
+                    <span id="lightbox-counter" class="lightbox-counter"
+                        >1 / 25</span
+                    >
+                    <button
+                        type="button"
+                        class="dialog-close"
+                        data-close-dialog
+                        aria-label="Fermer l'image"
+                        data-i18n-aria="dialog_close_aria"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="lightbox-stage">
+                    <button
+                        type="button"
+                        id="lightbox-prev"
+                        class="lightbox-nav-btn lightbox-prev"
+                        aria-label="Image précédente"
+                        data-i18n-aria="lightbox_prev_aria"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <figure class="lightbox-figure">
+                        <img id="lightbox-img" src="" alt="" />
+                        <figcaption
+                            id="lightbox-caption"
+                            class="lightbox-caption"
+                        ></figcaption>
+                    </figure>
+
+                    <button
+                        type="button"
+                        id="lightbox-next"
+                        class="lightbox-nav-btn lightbox-next"
+                        aria-label="Image suivante"
+                        data-i18n-aria="lightbox_next_aria"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- ACHIEVEMENT TOAST (Konami Easter Egg) -->
         <div
             id="achievement-toast"
             class="achievement-toast"
+            role="status"
             aria-live="polite"
+            aria-atomic="true"
         >
-            <div class="achievement-icon">🏆</div>
+            <div class="achievement-icon" aria-hidden="true">🏆</div>
             <div class="achievement-content">
                 <span class="achievement-title" data-i18n="achievement_title"
-                    >ACHIEVEMENT UNLOCKED!</span
+                    >SUCCÈS DÉVERROUILLÉ !</span
                 >
                 <span class="achievement-desc" data-i18n="achievement_desc"
-                    >Retro Master: Konami Code Executed! (+5000 XP)</span
+                    >Maître Rétro : Konami Code exécuté ! (+5000 XP)</span
                 >
             </div>
         </div>
 
-        <!-- Initialize Feather Icons (waits for deferred script) -->
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                if (window.feather) feather.replace();
-            });
-        </script>
         <script src="src/assets/asciiData.js" defer></script>
         <script src="js/script.js" defer></script>
     </body>
