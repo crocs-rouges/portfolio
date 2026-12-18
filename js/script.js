@@ -29,7 +29,17 @@ const translations = {
         btn_view_projects: "Voir mes projets",
         btn_download_cv: "Télécharger mon CV",
         btn_contact_me: "Me contacter",
-        strip_arch: "Architecture Gameplay",
+        metric_projects: "Projets & outils",
+        metric_engines: "Unity 6 · Godot · UE",
+        metric_arch: "Archi & Game Feel",
+        metric_school: "Digital Paris",
+        vp_tablist_aria: "Aperçu rapide des projets",
+        vp_tab_terrain: "Terrain 3D",
+        vp_terrain_cap: "Perlin fBm · MeshData temps réel",
+        vp_rider_cap: "Ground Stick · Bézier Splines · State Machine",
+        vp_shmup_cap: "Command Pattern · Hit Stop · 0-GC Pool",
+        vp_watch_devlog: "Devlog",
+        vp_watch_demo: "Gameplay",
         viewport_shatter_btn: "Fragmenter",
         viewport_hint: "Cliquez sur le portrait pour le fragmenter",
 
@@ -40,7 +50,7 @@ const translations = {
             "Étudiant en Game Design & Programming à ISART Digital, je me forge une expertise solide en <strong>C#, Shaders et Architecture logicielle</strong> (Unity 6 / Godot). Mon objectif est de concevoir des systèmes de gameplay solides, lisibles et agréables à jouer.",
         moti_p2:
             "En parallèle de ma formation, j'explore la génération procédurale, la physique 2.5D et les outils de production afin d'allier rigueur technique et sens du Game Feel.",
-        portrait_role: "ISART Digital · Promo 2030",
+        portrait_role: "ISART Digital · Gameplay & Tech Design",
 
         lang_fr_name: "Français",
         lang_fr_level: "Maternelle",
@@ -59,13 +69,15 @@ const translations = {
         edu_desc_2:
             "Spécialités Mathématiques, NSI (Numérique & Sciences Informatiques) et Mathématiques Expertes.",
 
-        philo_title: "Ma Vision & Philosophie",
+        philo_title: "Approche Ingénierie & Gameplay",
         philo_quote:
-            "« Créer des systèmes qui résistent au joueur pour valoriser son intelligence et son effort. »",
+            "« Livrer des systèmes découplés, lisibles et réactifs où chaque milliseconde compte manette en main. »",
         philo_1:
-            "<strong>La Force Silencieuse :</strong> Puissance sans besoin de validation, l'action prime sur les mots.",
+            "<strong>Architecture maintenable :</strong> State Machines, Command Pattern, ScriptableObjects et zéro-GC en boucle chaude.",
         philo_2:
-            "<strong>L'Excellence par l'Habitude :</strong> Faire de la qualité une répétition, pas un acte isolé.",
+            "<strong>Game Feel mesurable :</strong> Hit Stop calibré, physique vectorielle custom, caméra réactive et outils éditeur.",
+        philo_3:
+            "<strong>Opérationnel en studio :</strong> Autonome sur Unity 6, Godot et Git — dispo du 5 Mai au 31 Août.",
 
         tech_intro: "Technologies & Savoir-faire clés",
         skill_cat_engines: "Moteurs & Outils",
@@ -127,24 +139,24 @@ const translations = {
 
         p_zelda_title: "Remake Zelda",
         p_zelda_desc:
-            "Refactor solo sur Unity : State Machine joueur/combat, Stateless Behavior Tree pour l'IA ennemie et persistance chiffrée via IDataPersistence.",
+            "Refactor solo sur Unity : State Machine joueur, Behavior Tree IA et sauvegarde chiffrée (IDataPersistence).",
         p_sokoban_title: "SOKOBAN (Fake 3D in 2D)",
         p_sokoban_desc:
-            "Réinterprétation casino de Sokoban : dé roulant en physique discrète, Command Pattern (Undo/Redo illimité) et pathfinding A*.",
+            "Sokoban thème casino : dé roulant en physique discrète, Undo/Redo illimité (Command Pattern) et pathfinding A*.",
         p_mobile_title: "Mobile Mini Game OFG",
         p_mobile_desc:
-            "One Finger Game multijoueur local (2 joueurs sur un seul écran). Systèmes polaires et trigonométrie appliquée pour des interactions tactiles fluides.",
+            "One Finger Game local 2 joueurs sur un seul écran, piloté par coordonnées polaires et trigonométrie.",
         tag_polar: "Systèmes Polaires",
         tag_trigo: "Trigonométrie",
         p_unreal_title: "Unreal Engine Project",
         p_unreal_desc_short:
-            "Prototypage de mécaniques 3D : système de santé modulaire et escalade procédurale via les Blueprints d'Unreal Engine.",
+            "Prototypage 3D en Blueprints : composant de santé modulaire et escalade procédurale par raycasts.",
         p_short_title: "Short Création",
         p_short_desc:
-            "Outil de production vidéo automatisé découpant des formats longs en 9:16. Pipeline accéléré par GPU NVIDIA (CUDA), multiprocessing et GUI Tkinter.",
+            "Outil d'export vidéo 9:16 automatisé avec accélération GPU NVIDIA CUDA, multiprocessing et GUI Tkinter.",
         p_isart_title: "ISART Summer School Project",
         p_isart_desc1:
-            "Jeu d'action top-down 2D réalisé sous Unity : combat projectiles/arc, gestion de vagues d'ennemis et State Machine de pattern de boss.",
+            "Action top-down 2D sous Unity : tir à l'arc, gestion de vagues et State Machine de boss à phases.",
 
         video_title: "vidéos & devlogs",
         video_desc:
@@ -192,9 +204,13 @@ const translations = {
         dialog_close_aria: "Fermer la fenêtre",
         lightbox_prev_aria: "Image précédente",
         lightbox_next_aria: "Image suivante",
+        pm_challenge_title: "Défi technique",
+        pm_pipeline_title: "Pipeline d'architecture",
         pm_architecture_title: "Points clés techniques & architecture",
+        pm_code_title: "Extrait technique",
         pm_stack_title: "Technologies utilisées",
         pm_btn_github: "Voir le code sur GitHub",
+        pm_btn_request_code: "Code privé · Demander l'accès",
         pm_btn_video: "Regarder le devlog",
 
         achievement_title: "SUCCÈS DÉVERROUILLÉ !",
@@ -227,7 +243,17 @@ const translations = {
         btn_view_projects: "View projects",
         btn_download_cv: "Download CV",
         btn_contact_me: "Get in touch",
-        strip_arch: "Gameplay Architecture",
+        metric_projects: "Projects & tools",
+        metric_engines: "Unity 6 · Godot · UE",
+        metric_arch: "Archi & Game Feel",
+        metric_school: "Digital Paris",
+        vp_tablist_aria: "Quick project preview",
+        vp_tab_terrain: "3D Terrain",
+        vp_terrain_cap: "Perlin fBm · Live MeshData synthesis",
+        vp_rider_cap: "Ground Stick · Bézier Splines · State Machine",
+        vp_shmup_cap: "Command Pattern · Hit Stop · 0-GC Pool",
+        vp_watch_devlog: "Devlog",
+        vp_watch_demo: "Gameplay",
         viewport_shatter_btn: "Shatter",
         viewport_hint: "Click the portrait to shatter it",
 
@@ -238,7 +264,7 @@ const translations = {
             "Game Design & Programming student at ISART Digital, building strong foundations in <strong>C#, Shaders, and Software Architecture</strong> (Unity 6 / Godot). My goal is to craft clean, responsive gameplay systems that feel great in the player's hands.",
         moti_p2:
             "Alongside my degree, I explore procedural generation, hybrid 2.5D physics, and custom production tooling to bridge technical rigor with strong Game Feel.",
-        portrait_role: "ISART Digital · Class of 2030",
+        portrait_role: "ISART Digital · Gameplay & Tech Design",
 
         lang_fr_name: "French",
         lang_fr_level: "Native",
@@ -257,13 +283,15 @@ const translations = {
         edu_desc_2:
             "Majors in Mathematics, Computer Science (NSI), and Advanced Mathematics.",
 
-        philo_title: "Vision & Philosophy",
+        philo_title: "Engineering & Gameplay Approach",
         philo_quote:
-            "“Create systems that push back against the player to reward their intelligence and mastery.”",
+            "“Ship decoupled, readable, and responsive systems where every millisecond counts controller in hand.”",
         philo_1:
-            "<strong>Silent Strength:</strong> Competence without needing validation — shipped work speaks louder than words.",
+            "<strong>Maintainable architecture:</strong> State Machines, Command Pattern, ScriptableObjects, and zero-GC hot paths.",
         philo_2:
-            "<strong>Excellence by Habit:</strong> Treating quality as a daily standard, not an isolated sprint.",
+            "<strong>Measurable Game Feel:</strong> Tuned Hit Stop, custom vector physics, responsive camera, and editor tooling.",
+        philo_3:
+            "<strong>Studio-ready:</strong> Autonomous in Unity 6, Godot, and Git — available May 5 – August 31.",
 
         tech_intro: "Key Technologies & Skills",
         skill_cat_engines: "Engines & Tooling",
@@ -390,9 +418,13 @@ const translations = {
         dialog_close_aria: "Close dialog",
         lightbox_prev_aria: "Previous image",
         lightbox_next_aria: "Next image",
+        pm_challenge_title: "Technical challenge",
+        pm_pipeline_title: "Architecture pipeline",
         pm_architecture_title: "Technical highlights & architecture",
+        pm_code_title: "Code excerpt",
         pm_stack_title: "Tech stack",
         pm_btn_github: "View code on GitHub",
+        pm_btn_request_code: "Private repo · Request access",
         pm_btn_video: "Watch devlog",
 
         achievement_title: "ACHIEVEMENT UNLOCKED!",
@@ -406,9 +438,33 @@ const translations = {
 const projectCaseStudies = {
     terrain: {
         engine: "Unity 6 · URP",
-        image: "assets/Projects/Terrain_Procedural/Gameplay.webp",
+        image: "assets/Projects/Terrain_Procedural/Gameplay_clean.webp",
+        gallery: [
+            {
+                src: "assets/Projects/Terrain_Procedural/Gameplay_clean.webp",
+                captionFr: "Maillage 3D généré en temps réel et biomes par altitude",
+                captionEn: "Real-time generated 3D mesh and elevation biomes"
+            },
+            {
+                src: "assets/Projects/Terrain_Procedural/youtube_thumb.webp",
+                captionFr: "Du bruit fractal fBm (heightmap) au rendu 3D texturé",
+                captionEn: "From fBm noise heightmap to textured 3D mesh"
+            }
+        ],
         github: "https://github.com/crocs-rouges/Terrain-Procedural-Generation",
         youtubeEmbed: "https://www.youtube.com/embed/VFNAJGFIzn0?autoplay=1",
+        pipeline: ["Perlin fBm", "AnimationCurve", "MeshData", "Biome Map", "MeshCollider"],
+        code: {
+            filename: "NoiseMapGenerator.cs",
+            snippet: `float amplitude = 1f, frequency = 1f, noiseHeight = 0f;
+for (int o = 0; o < octaves; o++) {
+    float sampleX = (x - halfW) / scale * frequency + octaveOffsets[o].x;
+    float sampleY = (y - halfH) / scale * frequency + octaveOffsets[o].y;
+    noiseHeight += (Mathf.PerlinNoise(sampleX, sampleY) * 2f - 1f) * amplitude;
+    amplitude *= persistance;
+    frequency *= lacunarity;
+}`
+        },
         tech: [
             "Unity 6",
             "C#",
@@ -423,6 +479,7 @@ const projectCaseStudies = {
             title: "Génération Procédurale 3D",
             role: "Solo · Gameplay & Tools",
             imageAlt: "Générateur de terrain 3D procédural sous Unity 6",
+            challenge: "Générer des îles cohérentes avec côtes plates, vallées et sommets escarpés en gardant un Custom Editor réactif à la frame.",
             desc: "Générateur de terrain 3D procédural et modulaire temps réel développé sous Unity 6 (URP) en C#. Conçu comme un pipeline éditeur et runtime réutilisable permettant de sculpter des îles et continents cohérents en ajustant chaque paramètre mathématique en direct.",
             highlights: [
                 "Implémentation d'un bruit de Perlin fractal multi-octaves (fBm) paramétrable : octaves, persistance, lacunarité, seed et offset.",
@@ -435,6 +492,7 @@ const projectCaseStudies = {
             title: "3D Procedural Terrain",
             role: "Solo · Gameplay & Tools",
             imageAlt: "Real-time procedural 3D terrain generator in Unity 6",
+            challenge: "Generate coherent islands with flat coastlines and sharp alpine peaks while keeping a responsive live Custom Editor.",
             desc: "Modular real-time procedural 3D terrain generator built in Unity 6 (URP) with C#. Architected as a reusable editor and runtime pipeline for sculpting coherent islands and biomes with instant live parameter feedback.",
             highlights: [
                 "Multi-octave fractal Brownian motion (fBm) Perlin noise with tunable octaves, persistence, lacunarity, seed, and scroll offset.",
@@ -447,7 +505,33 @@ const projectCaseStudies = {
     rider: {
         engine: "Unity 6 · 2.5D URP",
         image: "assets/Projects/Rider_Skate/Gameplay.webp",
+        gallery: [
+            {
+                src: "assets/Projects/Rider_Skate/Gameplay.webp",
+                captionFr: "Direction artistique 2.5D URP et grind électrique sur câble",
+                captionEn: "2.5D URP art direction and electric cable grind"
+            },
+            {
+                src: "assets/Projects/Rider_Skate/Gameplay_proto.webp",
+                captionFr: "Prototype physique pur : validation du KickFlip et des rampes avant habillage",
+                captionEn: "Pure physics prototype: validating KickFlip and ramps pre-art"
+            },
+            {
+                src: "assets/Projects/Rider_Skate/Ground.webp",
+                captionFr: "Calibration de la réception au sol et du système de tricks",
+                captionEn: "Ground landing calibration and trick feedback"
+            }
+        ],
         github: "https://github.com/crocs-rouges/Rider-Skate",
+        pipeline: ["Input Buffer", "State Machine", "Ground Stick", "Bézier Spline", "Quest SO"],
+        code: {
+            filename: "SkatePhysicsController.cs",
+            snippet: `Vector2 surfaceNormal = groundHit.normal;
+Vector2 tangent = new Vector2(surfaceNormal.y, -surfaceNormal.x);
+rb.AddForce(-surfaceNormal * groundStickForce, ForceMode2D.Force);
+if (isAccelerating)
+    rb.AddForce(tangent * tangentialAccel, ForceMode2D.Force);`
+        },
         tech: [
             "Unity 6 & C#",
             "Hybrid 2.5D Physics",
@@ -461,6 +545,7 @@ const projectCaseStudies = {
             title: "Rider Skate",
             role: "Solo · Physics & Architecture",
             imageAlt: "Capture de gameplay Rider Skate sur rails électriques",
+            challenge: "Garantir une adhérence déterministe dans des loopings 360° et des transitions fluides vers les grinds sur splines Bézier.",
             desc: "Runner arcade mobile 2.5D combinant une physique 2D déterministe ultra-réactive et un rendu 3D stylisé (URP). Pensé autour d'un feeling arcade exigeant récompensant le timing de réception et le rythme de glisse.",
             highlights: [
                 "Physique custom hybride : accélération tangentielle locale et force vectorielle Ground Stick garantissant une adhérence fiable dans les loopings.",
@@ -473,6 +558,7 @@ const projectCaseStudies = {
             title: "Rider Skate",
             role: "Solo · Physics & Architecture",
             imageAlt: "Rider Skate gameplay showing electric rail grind",
+            challenge: "Deliver deterministic 360° loop adherence and seamless transitions onto Bézier spline grinds on mobile.",
             desc: "Hybrid 2.5D mobile arcade runner pairing deterministic 2D physics with stylized 3D URP visuals. Tuned around tight arcade feel that rewards clean landings, rail momentum, and flow.",
             highlights: [
                 "Custom hybrid physics: local tangential acceleration and a vector Ground Stick force for reliable adherence through extreme loops.",
@@ -487,6 +573,15 @@ const projectCaseStudies = {
         image: "assets/Projects/SHMUP/special feature.webp",
         github: "https://github.com/crocs-rouges/SHMUP",
         youtubeEmbed: "https://www.youtube.com/embed/PX2R_gI4D14?autoplay=1",
+        pipeline: ["Input", "ICommand", "Zero-GC Pool", "HitStop", "Trauma Shake"],
+        code: {
+            filename: "HitStopService.cs",
+            snippet: `public async void TriggerHitStop(float duration, float timeScale = 0.05f) {
+    Engine.TimeScale = timeScale;
+    await ToSignal(GetTree().CreateTimer(duration, true, false, true), "timeout");
+    Engine.TimeScale = 1.0f;
+}`
+        },
         tech: [
             "Godot & C#",
             "Command Pattern",
@@ -499,6 +594,7 @@ const projectCaseStudies = {
             title: "AEGIS OVERDRIVE (SHMUP)",
             role: "Gameplay & Game Feel",
             imageAlt: "Capture de gameplay AEGIS OVERDRIVE avec laser",
+            challenge: "Soutenir des vagues denses de projectiles et des effets de Hit Stop / Screen Shake en C# sans déclencher le Garbage Collector.",
             desc: "Shoot 'em up arcade développé sous Godot en C# avec un objectif clair : prouver qu'une architecture propre (Command Pattern, Object Pooling) permet de pousser très loin la sensation d'impact sans jamais sacrifier le framerate.",
             highlights: [
                 "Architecture découplée par Command Pattern séparant les entrées joueur, les capacités spéciales (bombe intelligente, laser) et leur exécution.",
@@ -510,6 +606,7 @@ const projectCaseStudies = {
             title: "AEGIS OVERDRIVE (SHMUP)",
             role: "Gameplay & Game Feel",
             imageAlt: "AEGIS OVERDRIVE laser beam gameplay screenshot",
+            challenge: "Sustain dense bullet patterns with punchy Hit Stop and Screen Shake in C# without Garbage Collector frame spikes.",
             desc: "Arcade shoot 'em up built in Godot with C#, designed around pairing clean software architecture (Command Pattern, Object Pooling) with punchy, readable Game Feel at locked frame times.",
             highlights: [
                 "Decoupled Command Pattern architecture separating player inputs, special abilities (smart bomb, laser), and execution.",
@@ -521,8 +618,9 @@ const projectCaseStudies = {
     zelda: {
         engine: "Unity · C#",
         image: "assets/Projects/Zelda_LA_Unity/Gameplay.webp",
-        github: "https://github.com/crocs-rouges",
+        github: null,
         youtubeEmbed: "https://www.youtube.com/embed/oznwVu8Eul4?autoplay=1",
+        pipeline: ["Player FSM", "Behavior Tree", "Weapon Swap", "IDataPersistence", "Room Cam"],
         tech: [
             "Unity & C#",
             "State Machine",
@@ -534,6 +632,7 @@ const projectCaseStudies = {
             title: "Remake Zelda (Link's Awakening)",
             role: "Solo · Architecture & IA",
             imageAlt: "Remake Zelda sous Unity",
+            challenge: "Découpler complètement les états de combat du joueur, les comportements d'ennemis réutilisables et la sauvegarde chiffrée.",
             desc: "Refactor complet en solo sous Unity inspiré de Link's Awakening, pensé comme un terrain d'application de design patterns propres : séparation claire entre mouvement, combat, IA ennemie et sauvegarde.",
             highlights: [
                 "State Machine dédiée au joueur (déplacement, attaque, esquive, knockback, interactions).",
@@ -545,6 +644,7 @@ const projectCaseStudies = {
             title: "Zelda Remake (Link's Awakening)",
             role: "Solo · Architecture & AI",
             imageAlt: "Zelda Link's Awakening remake in Unity",
+            challenge: "Fully decouple player combat states, reusable enemy AI archetypes, and encrypted disk save persistence.",
             desc: "Solo Unity refactor inspired by Link's Awakening, engineered as a clean architecture showcase separating player combat, modular enemy AI, and encrypted save persistence.",
             highlights: [
                 "Dedicated player State Machine handling locomotion, sword/item combat, knockback, and world interactions.",
@@ -555,8 +655,31 @@ const projectCaseStudies = {
     },
     sokoban: {
         engine: "Godot · C#",
-        image: "assets/Projects/SOKOBAN/TitleCard.webp",
+        image: "assets/Projects/SOKOBAN/level1.webp",
+        gallery: [
+            {
+                src: "assets/Projects/SOKOBAN/level1.webp",
+                captionFr: "Grille de jeu casino : dés roulants, jetons et boutons Undo/Redo",
+                captionEn: "In-game casino grid: rolling dice, chips, and Undo/Redo controls"
+            },
+            {
+                src: "assets/Projects/SOKOBAN/level2.webp",
+                captionFr: "Niveau intermédiaire avec contraintes d'orientation des faces",
+                captionEn: "Mid-game puzzle with face-orientation constraints"
+            },
+            {
+                src: "assets/Projects/SOKOBAN/Selection.webp",
+                captionFr: "Sélecteur de niveaux et suivi de progression (Par)",
+                captionEn: "Level selector and Par score tracking"
+            },
+            {
+                src: "assets/Projects/SOKOBAN/TitleCard.webp",
+                captionFr: "Écran titre stylisé table de jeu",
+                captionEn: "Card-table themed title screen"
+            }
+        ],
         github: "https://github.com/crocs-rouges/SOKOBAN-basic-prototype",
+        pipeline: ["Grid Input", "MoveCommand", "6-Face Matrix", "A* Solver", "Undo Stack"],
         tech: [
             "Godot & C#",
             "Command Pattern",
@@ -567,7 +690,8 @@ const projectCaseStudies = {
         fr: {
             title: "SOKOBAN (Fake 3D in 2D)",
             role: "Solo · Puzzle Logic & Feel",
-            imageAlt: "Écran titre du jeu Sokoban thème casino",
+            imageAlt: "Grille de puzzle casino Sokoban",
+            challenge: "Simuler la rotation exacte des 6 faces d'un dé en 2D pure tout en garantissant un Undo/Redo infini sans désynchronisation.",
             desc: "Réinterprétation casino de Sokoban où les caisses deviennent des dés roulants en fausse 3D. Chaque déplacement met à jour l'orientation mathématique des 6 faces et s'enregistre dans une pile d'historique réversible.",
             highlights: [
                 "Simulation discrète de rotation de dés en 2D avec suivi exact des faces et animations de bascule satisfaisantes.",
@@ -578,7 +702,8 @@ const projectCaseStudies = {
         en: {
             title: "SOKOBAN (Fake 3D in 2D)",
             role: "Solo · Puzzle Logic & Feel",
-            imageAlt: "Casino-themed Sokoban title card",
+            imageAlt: "Casino-themed Sokoban gameplay grid",
+            challenge: "Simulate exact 6-face dice rotations in pure 2D while keeping infinite Undo/Redo 100% deterministic.",
             desc: "Casino-themed twist on Sokoban featuring fake-3D rolling dice in 2D. Every move computes exact 6-face orientation state and records reversible commands.",
             highlights: [
                 "Discrete 2D rolling-dice state simulation tracking all 6 face orientations with snappy tactile feedback.",
@@ -589,8 +714,26 @@ const projectCaseStudies = {
     },
     ofg: {
         engine: "Godot · C#",
-        image: "assets/Projects/One_Button_Game/Gameplay.webp",
+        image: "assets/Projects/One_Button_Game/Gameplay_clean.webp",
+        gallery: [
+            {
+                src: "assets/Projects/One_Button_Game/Gameplay_clean.webp",
+                captionFr: "Duel tactile 2 joueurs sur un seul écran en coordonnées polaires",
+                captionEn: "Single-screen 2-player touch duel driven by polar coordinates"
+            },
+            {
+                src: "assets/Projects/One_Button_Game/Rules.webp",
+                captionFr: "Onboarding visuel immédiat des règles en une touche",
+                captionEn: "Instant visual onboarding for one-touch controls"
+            },
+            {
+                src: "assets/Projects/One_Button_Game/Win_Loose.webp",
+                captionFr: "Écran de résolution de manche 2 joueurs",
+                captionEn: "2-player round victory screen"
+            }
+        ],
         github: "https://github.com/crocs-rouges/One-Button-Game",
+        pipeline: ["1-Touch Input", "Polar (r, θ)", "Trig Physics", "2P Split Zone"],
         tech: [
             "Godot & C#",
             "Polar Coordinates",
@@ -601,6 +744,7 @@ const projectCaseStudies = {
             title: "Mobile Mini Game OFG",
             role: "Gameplay & Math Systems",
             imageAlt: "Gameplay du mini-jeu mobile One Finger Game",
+            challenge: "Offrir une profondeur compétitive à 2 joueurs sur un seul écran tactile avec un unique bouton par joueur.",
             desc: "Jeu mobile « One Finger Game » pensé pour 2 joueurs en local sur un seul écran tactile. L'accessibilité d'un seul bouton est compensée par une lecture spatiale précise basée sur les coordonnées polaires.",
             highlights: [
                 "Système de mouvement et d'orbites en coordonnées polaires (rayon/angle) pour des trajectoires fluides et prévisibles.",
@@ -612,6 +756,7 @@ const projectCaseStudies = {
             title: "Mobile Mini Game OFG",
             role: "Gameplay & Math Systems",
             imageAlt: "One Finger Game mobile gameplay screenshot",
+            challenge: "Create competitive 2-player tactical depth on one shared touchscreen using only a single input per player.",
             desc: "Local 2-player One Finger Game designed for a single touchscreen. Single-input simplicity is backed by crisp polar-coordinate motion and readable spatial feedback.",
             highlights: [
                 "Polar coordinate (radius/angle) orbital motion system producing smooth, predictable trajectories.",
@@ -622,8 +767,21 @@ const projectCaseStudies = {
     },
     unreal: {
         engine: "Unreal Engine · Blueprints",
-        image: "assets/Projects/Proto_Zelda_Unreal/Project_Screen.webp",
-        github: "https://github.com/crocs-rouges",
+        image: "assets/Projects/Proto_Zelda_Unreal/Climbing.webp",
+        gallery: [
+            {
+                src: "assets/Projects/Proto_Zelda_Unreal/Climbing.webp",
+                captionFr: "Escalade procédurale par multi-line traces sur géométrie quelconque",
+                captionEn: "Procedural wall climbing via multi-line traces on arbitrary geometry"
+            },
+            {
+                src: "assets/Projects/Proto_Zelda_Unreal/Project_Screen.webp",
+                captionFr: "Environnement de test 3D et composant de santé modulaire",
+                captionEn: "3D test gym and modular health component HUD"
+            }
+        ],
+        github: null,
+        pipeline: ["Line Traces", "Surface Normal", "Climb State", "Health Component"],
         tech: [
             "Unreal Engine",
             "Blueprints",
@@ -634,6 +792,7 @@ const projectCaseStudies = {
             title: "Unreal Engine Project",
             role: "Solo · 3D Mechanics Prototype",
             imageAlt: "Prototype 3D Unreal Engine avec escalade",
+            challenge: "Détecter automatiquement les parois et rebords escaladables sans balisage manuel de level design.",
             desc: "Prototype de mécaniques d'aventure 3D sous Unreal Engine visant à construire des briques de gameplay réutilisables en Blueprints : escalade détectée par raycasts et composant de santé découplé.",
             highlights: [
                 "Détection de parois et ledges par multi-line traces pour une escalade procédurale adaptable à la géométrie.",
@@ -644,6 +803,7 @@ const projectCaseStudies = {
             title: "Unreal Engine Project",
             role: "Solo · 3D Mechanics Prototype",
             imageAlt: "Unreal Engine 3D climbing prototype",
+            challenge: "Detect climbable walls and ledges procedurally via traces without manual level-design markup.",
             desc: "3D action-adventure mechanics prototype in Unreal Engine focusing on reusable Blueprint building blocks: raycast-driven procedural climbing and a decoupled health component.",
             highlights: [
                 "Multi-line trace surface and ledge detection enabling procedural climbing across arbitrary geometry.",
@@ -655,11 +815,13 @@ const projectCaseStudies = {
         engine: "Python · NVIDIA CUDA",
         image: "assets/Projects/Short_Creation/Video_Clipper_Pro.webp",
         github: "https://github.com/crocs-rouges/Video-Clipper-Pro",
+        pipeline: ["Tkinter UI", "Multiprocessing", "FFmpeg", "NVENC CUDA", "9:16 Export"],
         tech: ["Python", "NVIDIA CUDA", "FFmpeg", "Multiprocessing", "Tkinter GUI"],
         fr: {
             title: "Short Création (Video Clipper Pro)",
             role: "Solo · Tools & Automation",
             imageAlt: "Interface de Video Clipper Pro en Python",
+            challenge: "Accélérer l'encodage vidéo multi-segments sans jamais figer l'interface graphique Tkinter.",
             desc: "Outil desktop d'automatisation vidéo conçu pour découper et reformater des vidéos longues en format vertical 9:16 (YouTube Shorts / TikTok) en exploitant l'accélération matérielle GPU.",
             highlights: [
                 "Pipeline d'encodage accéléré par GPU NVIDIA (CUDA / NVENC) réduisant drastiquement les temps d'export.",
@@ -671,6 +833,7 @@ const projectCaseStudies = {
             title: "Short Creation Engine (Video Clipper Pro)",
             role: "Solo · Tools & Automation",
             imageAlt: "Video Clipper Pro Python desktop GUI",
+            challenge: "Accelerate batch vertical video exports via GPU hardware while keeping the Tkinter UI non-blocking.",
             desc: "Automated desktop video tool designed to slice and reframe long-form videos into 9:16 vertical shorts (YouTube Shorts / TikTok) leveraging GPU hardware acceleration.",
             highlights: [
                 "NVIDIA CUDA / NVENC hardware-accelerated encoding pipeline dramatically cutting export times.",
@@ -682,12 +845,14 @@ const projectCaseStudies = {
     isart: {
         engine: "Unity · 2D Action",
         image: "assets/Projects/Isart_Summer/Gameplay.webp",
-        github: "https://github.com/crocs-rouges",
+        github: null,
+        pipeline: ["Aim & Bow", "Wave Spawner", "Boss FSM", "Telegraphs"],
         tech: ["Unity", "2D Top-Down", "Visual Scripting", "Wave Spawner", "Boss AI"],
         fr: {
             title: "ISART Summer School Project",
             role: "Gameplay & Boss Design",
             imageAlt: "Jeu d'action 2D top-down ISART Summer School",
+            challenge: "Livrer une boucle de combat complète avec télégraphies de boss lisibles sous contrainte de temps de jam.",
             desc: "Jeu d'action top-down 2D développé en temps limité lors de l'ISART Summer School. Accent sur la lisibilité des combats à distance et la montée en tension jusqu'à l'affrontement de boss.",
             highlights: [
                 "Système de combat à l'arc et projectiles avec gestion de visée et feedback d'impact.",
@@ -699,6 +864,7 @@ const projectCaseStudies = {
             title: "ISART Summer School Project",
             role: "Gameplay & Boss Design",
             imageAlt: "ISART Summer School top-down 2D action game",
+            challenge: "Ship a complete combat loop with readable boss attack telegraphs under tight jam deadlines.",
             desc: "Top-down 2D action game created under tight deadlines during ISART Summer School, focusing on crisp ranged combat readability and escalating boss encounters.",
             highlights: [
                 "Bow and projectile combat loop with responsive aiming and hit feedback.",
@@ -869,10 +1035,6 @@ const SoundManager = {
 // MAIN APP INITIALIZATION
 // ============================================================================
 document.addEventListener("DOMContentLoaded", () => {
-    if (window.feather) {
-        feather.replace({ "stroke-width": 1.75 });
-    }
-
     const body = document.body;
     const reducedMotionQuery = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -1011,7 +1173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 6. TACTILE SCREEN SHAKE (strictly reduced-motion guarded)
     // ========================================================================
     function triggerScreenShake(duration = 260) {
-        if (prefersReducedMotion()) return;
+        if (prefersReducedMotion() || body.classList.contains("menu-open")) return;
         body.classList.remove("screen-shake");
         void body.offsetWidth;
         body.classList.add("screen-shake");
@@ -1024,9 +1186,25 @@ document.addEventListener("DOMContentLoaded", () => {
     // 7. GAME MODE & KONAMI CODE EASTER EGG
     // ========================================================================
     let onThemeColorChanged = () => {};
+    let gameFontLoaded = false;
+
+    const ensureGameFont = () => {
+        if (gameFontLoaded || document.querySelector("link[data-game-font]")) {
+            gameFontLoaded = true;
+            return;
+        }
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href =
+            "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";
+        link.setAttribute("data-game-font", "true");
+        document.head.appendChild(link);
+        gameFontLoaded = true;
+    };
 
     function applyGameMode(nextState) {
         isGameMode = Boolean(nextState);
+        if (isGameMode) ensureGameFont();
         // Suppress CSS transition smears during full palette swap (better-motion)
         document.documentElement.setAttribute("data-theme-switching", "");
         body.classList.toggle("game-mode", isGameMode);
@@ -1264,15 +1442,26 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ========================================================================
-    // 11. ASCII PORTRAIT ENGINE (Responsive container-fit, centered bbox, shatter button)
+    // 11. HERO ENGINE SHOWCASE TABS & LAZY ASCII PORTRAIT ENGINE
     // ========================================================================
+    let asciiInitialized = false;
+    let asciiLoading = false;
+
     const initAsciiPortrait = () => {
+        if (asciiInitialized) return;
         const canvas = document.getElementById("ascii-canvas");
         const stage = document.getElementById("ascii-stage");
         const shatterBtn = document.getElementById("ascii-shatter-btn");
         if (!canvas || !stage || typeof window.asciiData === "undefined") return;
+        asciiInitialized = true;
 
-        let size = Math.max(240, Math.round(stage.clientWidth || 360));
+        const getStageSize = () => {
+            const w = stage.clientWidth || 360;
+            const h = stage.clientHeight || 260;
+            return Math.max(180, Math.round(Math.min(w, h)));
+        };
+
+        let size = getStageSize();
         let particles = [];
         let animationId = null;
         let isVisible = true;
@@ -1388,12 +1577,14 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const setupCanvas = () => {
-            size = Math.max(220, Math.round(stage.clientWidth || 360));
+            size = getStageSize();
             staticCanvas = null;
             updateColor();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(size * dpr);
             canvas.height = Math.round(size * dpr);
+            canvas.style.width = `${size}px`;
+            canvas.style.height = `${size}px`;
             ctx = canvas.getContext("2d");
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             particles = buildParticles(size);
@@ -1544,7 +1735,6 @@ document.addEventListener("DOMContentLoaded", () => {
         canvas.addEventListener("pointerleave", endPointer, { passive: true });
         canvas.addEventListener("pointercancel", endPointer, { passive: true });
 
-        // Shatter ONLY on explicit portrait click or shatter button (never breaks hero text selection)
         canvas.addEventListener("click", (e) => {
             const rect = canvas.getBoundingClientRect();
             shatterAt(e.clientX - rect.left, e.clientY - rect.top);
@@ -1561,7 +1751,7 @@ document.addEventListener("DOMContentLoaded", () => {
             new ResizeObserver(() => {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(() => {
-                    const nextSize = Math.round(stage.clientWidth || 360);
+                    const nextSize = getStageSize();
                     if (Math.abs(nextSize - size) > 12) {
                         setupCanvas();
                     }
@@ -1597,7 +1787,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setupCanvas();
     };
-    initAsciiPortrait();
+
+    const loadAsciiAndInit = () => {
+        if (typeof window.asciiData !== "undefined") {
+            initAsciiPortrait();
+            return;
+        }
+        if (asciiLoading) return;
+        asciiLoading = true;
+        const script = document.createElement("script");
+        script.src = "src/assets/asciiData.js";
+        script.onload = () => {
+            asciiLoading = false;
+            initAsciiPortrait();
+        };
+        script.onerror = () => {
+            asciiLoading = false;
+        };
+        document.body.appendChild(script);
+    };
+
+    const initHeroShowcase = () => {
+        const tabs = Array.from(document.querySelectorAll(".viewport-tab"));
+        const panels = Array.from(document.querySelectorAll(".showcase-panel"));
+        const vpTitle = document.getElementById("hero-vp-title");
+        const vpCaseBtn = document.getElementById("hero-vp-case-btn");
+        const shatterBtn = document.getElementById("ascii-shatter-btn");
+        if (tabs.length === 0 || panels.length === 0) return;
+
+        const activateTab = (tab) => {
+            const target = tab.getAttribute("data-vp-target");
+            const title = tab.getAttribute("data-vp-title");
+            if (!target) return;
+
+            tabs.forEach((btn) => {
+                const active = btn === tab;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-selected", String(active));
+            });
+
+            panels.forEach((panel) => {
+                const match = panel.id === `vp-panel-${target}`;
+                panel.classList.toggle("is-active", match);
+                panel.hidden = !match;
+            });
+
+            if (vpTitle && title) vpTitle.textContent = title;
+
+            const isAscii = target === "ascii";
+            if (shatterBtn) shatterBtn.hidden = !isAscii;
+            if (vpCaseBtn) {
+                vpCaseBtn.hidden = isAscii;
+                if (!isAscii) vpCaseBtn.setAttribute("data-open-project", target);
+            }
+
+            if (isAscii) {
+                requestAnimationFrame(() => loadAsciiAndInit());
+            }
+        };
+
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener("click", () => {
+                SoundManager.playClick();
+                activateTab(tab);
+            });
+
+            tab.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    const dir = e.key === "ArrowRight" ? 1 : -1;
+                    const nextTab = tabs[(idx + dir + tabs.length) % tabs.length];
+                    nextTab.focus();
+                    activateTab(nextTab);
+                }
+            });
+        });
+    };
+    initHeroShowcase();
 
     // ========================================================================
     // 12. SUBTLE INTERACTIVE BACKGROUND CANVAS (Reduced-motion respectful)
@@ -1679,13 +1945,24 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.stroke();
         };
 
-        const loop = () => {
+        let lastFrameTime = 0;
+        let lastActiveTime = performance.now();
+
+        const loop = (now) => {
             if (!running) return;
-            paintFrame(true);
+            if (now - lastActiveTime > 4000) {
+                stop();
+                return;
+            }
+            if (now - lastFrameTime >= 32) {
+                lastFrameTime = now;
+                paintFrame(true);
+            }
             rafId = requestAnimationFrame(loop);
         };
 
         const start = () => {
+            lastActiveTime = performance.now();
             if (prefersReducedMotion()) {
                 paintFrame(false);
                 return;
@@ -1708,7 +1985,7 @@ document.addEventListener("DOMContentLoaded", () => {
             width = bgCanvas.width = window.innerWidth;
             height = bgCanvas.height = window.innerHeight;
             initParticles();
-            if (prefersReducedMotion()) paintFrame(false);
+            paintFrame(false);
         };
 
         window.addEventListener(
@@ -1716,6 +1993,14 @@ document.addEventListener("DOMContentLoaded", () => {
             (e) => {
                 pointer.x = e.clientX;
                 pointer.y = e.clientY;
+                start();
+            },
+            { passive: true }
+        );
+        window.addEventListener(
+            "scroll",
+            () => {
+                start();
             },
             { passive: true }
         );
@@ -1848,6 +2133,17 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? `${totalVisible} project${totalVisible === 1 ? "" : "s"} displayed.`
                     : `${totalVisible} projet${totalVisible > 1 ? "s" : ""} affiché${totalVisible > 1 ? "s" : ""}.`;
         }
+
+        try {
+            const url = new URL(window.location.href);
+            if (!filterValue || filterValue === "all") {
+                url.searchParams.delete("tech");
+            } else {
+                url.searchParams.set("tech", filterValue);
+            }
+            window.history.replaceState({}, "", url.toString());
+        } catch (_) {}
+
         recalcScrollHeight();
     };
 
@@ -1915,7 +2211,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const openVideoDialog = (title, embedSrc, triggerEl) => {
         if (!videoDialog || !modalVideoContainer || !embedSrc) return;
         if (vmTitle) vmTitle.textContent = title || "";
-        modalVideoContainer.innerHTML = `<iframe src="${embedSrc}" title="${title || "Video"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        modalVideoContainer.innerHTML = "";
+        const iframe = document.createElement("iframe");
+        iframe.src = embedSrc;
+        iframe.title = title || "Video";
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        modalVideoContainer.appendChild(iframe);
         videoCtrl.open(triggerEl);
     };
 
@@ -1932,20 +2237,92 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    document.querySelectorAll("[data-open-video]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const src = btn.getAttribute("data-open-video");
+            const titleKey = btn.getAttribute("data-video-title-key");
+            const title = (titleKey && t(titleKey)) || "";
+            if (src) {
+                SoundManager.playClick();
+                openVideoDialog(title, src, btn);
+            }
+        });
+    });
+
     // ========================================================================
-    // 17. PROJECT CASE STUDY DIALOG
+    // 17. PROJECT CASE STUDY DIALOG (Multi-Image Carousel + Pipeline + Code)
     // ========================================================================
     const projectDialog = document.getElementById("project-modal");
     const pmEngine = document.getElementById("pm-engine");
     const pmRole = document.getElementById("pm-role");
     const pmImg = document.getElementById("pm-img");
+    const pmPrev = document.getElementById("pm-prev");
+    const pmNext = document.getElementById("pm-next");
+    const pmCaption = document.getElementById("pm-caption");
+    const pmThumbs = document.getElementById("pm-thumbs");
     const pmTitle = document.getElementById("pm-title");
     const pmDesc = document.getElementById("pm-desc");
+    const pmChallenge = document.getElementById("pm-challenge");
+    const pmPipeline = document.getElementById("pm-architecture-flow");
     const pmHighlights = document.getElementById("pm-highlights");
+    const pmCodeSection = document.getElementById("pm-code-section");
+    const pmCodeFilename = document.getElementById("pm-code-filename");
+    const pmCode = document.getElementById("pm-code");
     const pmTech = document.getElementById("pm-tech");
     const pmActions = document.getElementById("pm-actions");
 
-    const projectCtrl = bindDialogBasics(projectDialog);
+    let pmGallery = [];
+    let pmGalleryIndex = 0;
+
+    const projectCtrl = bindDialogBasics(projectDialog, () => {
+        if (pmImg) pmImg.removeAttribute("src");
+        if (pmThumbs) pmThumbs.innerHTML = "";
+        pmGallery = [];
+    });
+
+    const renderProjectSlide = (idx) => {
+        if (pmGallery.length === 0 || !pmImg) return;
+        pmGalleryIndex = (idx + pmGallery.length) % pmGallery.length;
+        const slide = pmGallery[pmGalleryIndex];
+        const caption =
+            currentLang === "en" ? slide.captionEn : slide.captionFr;
+        pmImg.src = slide.src;
+        pmImg.alt = caption || "";
+        if (pmCaption) {
+            pmCaption.textContent = caption || "";
+            pmCaption.hidden = !caption;
+        }
+        if (pmThumbs) {
+            pmThumbs.querySelectorAll(".pm-thumb-btn").forEach((b, i) => {
+                b.classList.toggle("is-active", i === pmGalleryIndex);
+            });
+        }
+    };
+
+    if (pmPrev) {
+        pmPrev.addEventListener("click", () => {
+            SoundManager.playClick();
+            renderProjectSlide(pmGalleryIndex - 1);
+        });
+    }
+    if (pmNext) {
+        pmNext.addEventListener("click", () => {
+            SoundManager.playClick();
+            renderProjectSlide(pmGalleryIndex + 1);
+        });
+    }
+    if (projectDialog) {
+        projectDialog.addEventListener("keydown", (e) => {
+            if (!projectDialog.open || pmGallery.length <= 1) return;
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                renderProjectSlide(pmGalleryIndex - 1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                renderProjectSlide(pmGalleryIndex + 1);
+            }
+        });
+    }
 
     const openProjectModal = (projectId, triggerEl) => {
         const data = projectCaseStudies[projectId];
@@ -1954,12 +2331,68 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (pmEngine) pmEngine.textContent = data.engine;
         if (pmRole) pmRole.textContent = localized.role;
-        if (pmImg) {
-            pmImg.src = data.image;
-            pmImg.alt = localized.imageAlt;
+
+        pmGallery =
+            Array.isArray(data.gallery) && data.gallery.length > 0
+                ? data.gallery
+                : [
+                      {
+                          src: data.image,
+                          captionFr: localized.imageAlt,
+                          captionEn: localized.imageAlt
+                      }
+                  ];
+
+        const hasMulti = pmGallery.length > 1;
+        if (pmPrev) pmPrev.hidden = !hasMulti;
+        if (pmNext) pmNext.hidden = !hasMulti;
+        if (pmThumbs) {
+            pmThumbs.innerHTML = "";
+            pmThumbs.hidden = !hasMulti;
+            if (hasMulti) {
+                pmGallery.forEach((item, idx) => {
+                    const thumbBtn = document.createElement("button");
+                    thumbBtn.type = "button";
+                    thumbBtn.className = "pm-thumb-btn";
+                    thumbBtn.setAttribute(
+                        "aria-label",
+                        `${localized.title} (${idx + 1}/${pmGallery.length})`
+                    );
+                    const tImg = document.createElement("img");
+                    tImg.src = item.src;
+                    tImg.alt = "";
+                    thumbBtn.appendChild(tImg);
+                    thumbBtn.addEventListener("click", () => {
+                        SoundManager.playClick();
+                        renderProjectSlide(idx);
+                    });
+                    pmThumbs.appendChild(thumbBtn);
+                });
+            }
         }
+        renderProjectSlide(0);
+
         if (pmTitle) pmTitle.textContent = localized.title;
         if (pmDesc) pmDesc.textContent = localized.desc;
+        if (pmChallenge) pmChallenge.textContent = localized.challenge || "";
+
+        if (pmPipeline) {
+            pmPipeline.innerHTML = "";
+            const steps = Array.isArray(data.pipeline) ? data.pipeline : [];
+            steps.forEach((step, idx) => {
+                const node = document.createElement("span");
+                node.className = "pm-pipe-node";
+                node.textContent = step;
+                pmPipeline.appendChild(node);
+                if (idx < steps.length - 1) {
+                    const arrow = document.createElement("span");
+                    arrow.className = "pm-pipe-arrow";
+                    arrow.setAttribute("aria-hidden", "true");
+                    arrow.textContent = "→";
+                    pmPipeline.appendChild(arrow);
+                }
+            });
+        }
 
         if (pmHighlights) {
             pmHighlights.innerHTML = "";
@@ -1968,6 +2401,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 li.textContent = item;
                 pmHighlights.appendChild(li);
             });
+        }
+
+        if (pmCodeSection && pmCodeFilename && pmCode) {
+            if (data.code && data.code.snippet) {
+                pmCodeFilename.textContent = data.code.filename || "Snippet.cs";
+                pmCode.textContent = data.code.snippet;
+                pmCodeSection.hidden = false;
+            } else {
+                pmCodeSection.hidden = true;
+                pmCode.textContent = "";
+            }
         }
 
         if (pmTech) {
@@ -1989,6 +2433,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 ghLink.className = "btn-primary";
                 ghLink.textContent = t("pm_btn_github");
                 pmActions.appendChild(ghLink);
+            } else {
+                const reqBtn = document.createElement("button");
+                reqBtn.type = "button";
+                reqBtn.className = "btn-primary";
+                reqBtn.textContent = t("pm_btn_request_code");
+                reqBtn.addEventListener("click", () => {
+                    SoundManager.playClick();
+                    projectDialog.close();
+                    const contact = document.getElementById("contact");
+                    if (contact) {
+                        contact.scrollIntoView({
+                            behavior: prefersReducedMotion() ? "auto" : "smooth"
+                        });
+                    }
+                });
+                pmActions.appendChild(reqBtn);
             }
             if (data.youtubeEmbed) {
                 const ytBtn = document.createElement("button");
@@ -2017,6 +2477,94 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ========================================================================
+    // 17b. 3D PARALLAX TILT, GLARE & CARD CLICK ON SECONDARY PROJECT CARDS
+    // ========================================================================
+    const initShowcaseTilt = () => {
+        const cards = document.querySelectorAll(".showcase-card");
+        if (cards.length === 0) return;
+
+        cards.forEach((card) => {
+            card.addEventListener("click", (e) => {
+                if (e.target.closest("a, button")) return;
+                const id = card.getAttribute("data-project-id");
+                const trigger = card.querySelector("[data-open-project]");
+                if (!id) return;
+                SoundManager.playClick();
+                openProjectModal(id, trigger || card);
+            });
+        });
+
+        if (!fineHoverQuery.matches || prefersReducedMotion()) return;
+
+        cards.forEach((card) => {
+            const glare = card.querySelector(".tilt-glare");
+            let rafId = null;
+            let rect = null;
+
+            const resetCard = () => {
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                card.style.transition = "";
+                card.style.transform = "";
+                if (glare) {
+                    glare.style.background =
+                        "radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0%, transparent 62%)";
+                }
+            };
+
+            card.addEventListener("pointerenter", () => {
+                if (prefersReducedMotion()) return;
+                rect = card.getBoundingClientRect();
+                card.style.transition =
+                    "border-color 220ms ease-out, box-shadow 220ms ease-out";
+            });
+
+            card.addEventListener(
+                "pointermove",
+                (e) => {
+                    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+                    const clientX = e.clientX;
+                    const clientY = e.clientY;
+                    if (rafId) cancelAnimationFrame(rafId);
+
+                    rafId = requestAnimationFrame(() => {
+                        rect = card.getBoundingClientRect();
+                        if (!rect.width || !rect.height) {
+                            rafId = null;
+                            return;
+                        }
+                        const x = clientX - rect.left;
+                        const y = clientY - rect.top;
+                        const nx = Math.max(-1, Math.min(1, (x / rect.width) * 2 - 1));
+                        const ny = Math.max(-1, Math.min(1, (y / rect.height) * 2 - 1));
+
+                        const rotateX = -ny * 8.5;
+                        const rotateY = nx * 8.5;
+
+                        card.style.transform = `perspective(1000px) translateY(-6px) rotateX(${rotateX.toFixed(
+                            2
+                        )}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+
+                        if (glare) {
+                            const gx = ((x / rect.width) * 100).toFixed(1);
+                            const gy = ((y / rect.height) * 100).toFixed(1);
+                            glare.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(235, 111, 146, 0.22) 0%, rgba(255, 255, 255, 0.14) 24%, transparent 64%)`;
+                        }
+                        rafId = null;
+                    });
+                },
+                { passive: true }
+            );
+
+            card.addEventListener("pointerleave", resetCard);
+            card.addEventListener("pointercancel", resetCard);
+        });
+    };
+    initShowcaseTilt();
+
+    // ========================================================================
     // 18. ART GALLERY FILTER, "VOIR PLUS" & LIGHTBOX WITH PREV / NEXT
     // ========================================================================
     const galleryFilterBtns = document.querySelectorAll(
@@ -2031,7 +2579,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const galleryMoreBtn = document.getElementById("gallery-more-btn");
     const galleryMoreCount = document.getElementById("gallery-more-count");
 
-    const GALLERY_VISIBLE_LIMIT = 6;
+    const GALLERY_VISIBLE_LIMIT = 4;
     let isGalleryExpanded = false;
     let currentGalleryFilter = "all";
     let lastMatchingCount = artCards.length;
@@ -2134,7 +2682,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeLightboxIndex = 0;
 
     const imageCtrl = bindDialogBasics(imageDialog, () => {
-        if (lightboxImg) lightboxImg.src = "";
+        if (lightboxImg) lightboxImg.removeAttribute("src");
         if (lightboxCaption) lightboxCaption.textContent = "";
     });
 
@@ -2243,7 +2791,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Apply saved language & initial gallery limit
+    // Apply saved language, initial gallery limit & URL filter deep-link
     setLanguage(currentLang);
     updateGalleryItems();
+    try {
+        const techParam = new URLSearchParams(window.location.search).get("tech");
+        if (techParam && ["unity", "godot", "python", "unreal"].includes(techParam.toLowerCase())) {
+            applyProjectFilter(techParam.toLowerCase(), false);
+        }
+    } catch (_) {}
 });

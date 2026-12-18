@@ -15,6 +15,11 @@
         <meta name="theme-color" content="#191724" />
 
         <!-- Open Graph / Social Sharing -->
+        <link rel="canonical" href="https://crocs-rouges.github.io/portfolio/" />
+        <meta
+            property="og:url"
+            content="https://crocs-rouges.github.io/portfolio/"
+        />
         <meta
             property="og:title"
             content="Romain Chevalier — Gameplay Programmer &amp; Game Designer"
@@ -23,7 +28,12 @@
             property="og:description"
             content="Portfolio interactif : Projets C#, Unity 6, Godot, Game Feel et Architecture logicielle."
         />
-        <meta property="og:image" content="public/profile.png" />
+        <meta
+            property="og:image"
+            content="https://crocs-rouges.github.io/portfolio/public/og-banner.jpg"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:type" content="website" />
 
         <!-- Twitter Meta -->
@@ -36,23 +46,55 @@
             name="twitter:description"
             content="Portfolio interactif : Projets C#, Unity 6, Godot, Game Feel et Architecture logicielle."
         />
-        <meta name="twitter:image" content="public/profile.png" />
+        <meta
+            name="twitter:image"
+            content="https://crocs-rouges.github.io/portfolio/public/og-banner.jpg"
+        />
 
         <!-- Favicon -->
         <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
 
-        <!-- Google Fonts: Inter, Fira Code & Press Start 2P (for Game Mode headings) -->
+        <!-- Google Fonts: Inter & Fira Code (Press Start 2P lazy-loaded on Game Mode) -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="preconnect" href="https://img.youtube.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
             rel="stylesheet"
         />
 
-        <!-- Feather Icons -->
-        <script src="https://unpkg.com/feather-icons" defer></script>
-
         <link rel="stylesheet" type="text/css" href="CSS/style.css" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "ProfilePage",
+                "mainEntity": {
+                    "@type": "Person",
+                    "name": "Romain Chevalier",
+                    "jobTitle": "Gameplay Programmer & Game Designer",
+                    "url": "https://crocs-rouges.github.io/portfolio/",
+                    "image": "https://crocs-rouges.github.io/portfolio/public/og-banner.jpg",
+                    "sameAs": [
+                        "https://github.com/crocs-rouges",
+                        "https://www.linkedin.com/in/romain-chevalier-17811341b/"
+                    ],
+                    "alumniOf": {
+                        "@type": "EducationalOrganization",
+                        "name": "ISART Digital Paris"
+                    },
+                    "knowsAbout": [
+                        "Unity 6",
+                        "C#",
+                        "Godot",
+                        "Unreal Engine",
+                        "Python",
+                        "Procedural Generation",
+                        "Game Feel"
+                    ]
+                }
+            }
+        </script>
     </head>
     <body>
         <a href="#main-content" class="skip-link" data-i18n="skip_to_content"
@@ -222,8 +264,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Profil GitHub de Romain Chevalier"
-                        ><i data-feather="github" aria-hidden="true"></i
-                    ></a>
+                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                 </li>
                 <li>
                     <a
@@ -231,15 +272,13 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Profil LinkedIn de Romain Chevalier"
-                        ><i data-feather="linkedin" aria-hidden="true"></i
-                    ></a>
+                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
                 </li>
                 <li>
                     <a
                         href="mailto:romain.chevalier40@gmail.com"
                         aria-label="Envoyer un email à Romain Chevalier"
-                        ><i data-feather="mail" aria-hidden="true"></i
-                    ></a>
+                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
                 </li>
             </ul>
         </aside>
@@ -293,7 +332,7 @@
 
                         <div class="hero-cta-group hero-reveal">
                             <a href="#software" class="btn-primary interactive">
-                                <i data-feather="layers" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
                                 <span data-i18n="btn_view_projects"
                                     >Voir mes projets</span
                                 >
@@ -305,10 +344,7 @@
                                 class="btn-secondary interactive"
                                 download="CV_Romain_Chevalier.pdf"
                             >
-                                <i
-                                    data-feather="file-text"
-                                    aria-hidden="true"
-                                ></i>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                                 <span data-i18n="btn_download_cv"
                                     >Télécharger mon CV</span
                                 >
@@ -322,13 +358,25 @@
                         </div>
 
                         <ul
-                            class="hero-credibility-strip hero-reveal"
-                            aria-label="Spécialités principales"
+                            class="hero-metrics-strip hero-reveal"
+                            aria-label="Preuves clés"
                         >
-                            <li>Unity 6 · URP</li>
-                            <li>Godot · C#</li>
-                            <li data-i18n="strip_arch">Architecture Gameplay</li>
-                            <li>ISART Digital Paris</li>
+                            <li>
+                                <span class="metric-value">9</span>
+                                <span class="metric-label" data-i18n="metric_projects">Projets &amp; outils</span>
+                            </li>
+                            <li>
+                                <span class="metric-value">3</span>
+                                <span class="metric-label" data-i18n="metric_engines">Unity 6 · Godot · UE</span>
+                            </li>
+                            <li>
+                                <span class="metric-value">C#</span>
+                                <span class="metric-label" data-i18n="metric_arch">Archi &amp; Game Feel</span>
+                            </li>
+                            <li>
+                                <span class="metric-value">ISART</span>
+                                <span class="metric-label" data-i18n="metric_school">Digital Paris</span>
+                            </li>
                         </ul>
                     </div>
 
@@ -343,35 +391,200 @@
                                     <span></span>
                                     <span></span>
                                 </div>
-                                <span class="viewport-title"
-                                    >PORTRAIT_VIEWPORT · ASCII</span
+                                <span class="viewport-title" id="hero-vp-title"
+                                    >ENGINE_VIEWPORT · TERRAIN_3D</span
                                 >
                                 <button
                                     type="button"
                                     id="ascii-shatter-btn"
                                     class="viewport-action-btn"
                                     data-i18n="viewport_shatter_btn"
+                                    hidden
                                 >
                                     Fragmenter
                                 </button>
-                            </div>
-                            <div class="viewport-stage" id="ascii-stage">
-                                <canvas
-                                    id="ascii-canvas"
-                                    role="img"
-                                    aria-label="Portrait interactif en particules ASCII de Romain Chevalier"
-                                ></canvas>
-                            </div>
-                            <div class="viewport-footer">
-                                <span
-                                    class="viewport-hint"
-                                    data-i18n="viewport_hint"
-                                    >Cliquez sur le portrait pour le
-                                    fragmenter</span
+                                <button
+                                    type="button"
+                                    id="hero-vp-case-btn"
+                                    class="viewport-action-btn"
+                                    data-open-project="terrain"
+                                    data-i18n="btn_project_details"
                                 >
-                                <span class="viewport-fps" aria-hidden="true"
-                                    >60 FPS</span
+                                    Étude de cas
+                                </button>
+                            </div>
+
+                            <div class="viewport-stage viewport-showcase-stage">
+                                <!-- Panel 0: Terrain 3D (Default LCP) -->
+                                <div
+                                    class="showcase-panel is-active"
+                                    id="vp-panel-terrain"
+                                    role="tabpanel"
+                                    aria-labelledby="vp-tab-terrain"
                                 >
+                                    <img
+                                        src="assets/Projects/Terrain_Procedural/Gameplay_clean.webp"
+                                        alt="Générateur de terrain 3D procédural temps réel sous Unity 6 URP"
+                                        width="1200"
+                                        height="750"
+                                        fetchpriority="high"
+                                    />
+                                    <div class="showcase-overlay-bar">
+                                        <div class="showcase-overlay-meta">
+                                            <span class="overlay-engine">Unity 6 · URP</span>
+                                            <span class="overlay-caption" data-i18n="vp_terrain_cap">Perlin fBm · MeshData temps réel</span>
+                                        </div>
+                                        <div class="showcase-overlay-actions">
+                                            <button
+                                                type="button"
+                                                class="overlay-video-btn"
+                                                data-open-video="https://www.youtube.com/embed/VFNAJGFIzn0?autoplay=1"
+                                                data-video-title-key="v_terrain_title"
+                                            >
+                                                <span aria-hidden="true">&#9654;</span>
+                                                <span data-i18n="vp_watch_devlog">Devlog</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel 1: Rider Skate -->
+                                <div
+                                    class="showcase-panel"
+                                    id="vp-panel-rider"
+                                    role="tabpanel"
+                                    aria-labelledby="vp-tab-rider"
+                                    hidden
+                                >
+                                    <img
+                                        src="assets/Projects/Rider_Skate/Gameplay.webp"
+                                        alt="Rider Skate runner arcade 2.5D sous Unity 6"
+                                        width="1200"
+                                        height="754"
+                                        loading="lazy"
+                                    />
+                                    <div class="showcase-overlay-bar">
+                                        <div class="showcase-overlay-meta">
+                                            <span class="overlay-engine">Unity 6 · 2.5D</span>
+                                            <span class="overlay-caption" data-i18n="vp_rider_cap">Ground Stick · Bézier Splines · State Machine</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel 2: AEGIS OVERDRIVE -->
+                                <div
+                                    class="showcase-panel"
+                                    id="vp-panel-shmup"
+                                    role="tabpanel"
+                                    aria-labelledby="vp-tab-shmup"
+                                    hidden
+                                >
+                                    <img
+                                        src="assets/Projects/SHMUP/special feature.webp"
+                                        alt="AEGIS OVERDRIVE shoot'em up sous Godot en C#"
+                                        width="1200"
+                                        height="675"
+                                        loading="lazy"
+                                    />
+                                    <div class="showcase-overlay-bar">
+                                        <div class="showcase-overlay-meta">
+                                            <span class="overlay-engine">Godot · C#</span>
+                                            <span class="overlay-caption" data-i18n="vp_shmup_cap">Command Pattern · Hit Stop · 0-GC Pool</span>
+                                        </div>
+                                        <div class="showcase-overlay-actions">
+                                            <button
+                                                type="button"
+                                                class="overlay-video-btn"
+                                                data-open-video="https://www.youtube.com/embed/PX2R_gI4D14?autoplay=1"
+                                                data-video-title-key="v_shmup_title"
+                                            >
+                                                <span aria-hidden="true">&#9654;</span>
+                                                <span data-i18n="vp_watch_demo">Gameplay</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Panel 3: ASCII Interactive Portrait (Lazy-loaded) -->
+                                <div
+                                    class="showcase-panel showcase-panel-ascii"
+                                    id="vp-panel-ascii"
+                                    role="tabpanel"
+                                    aria-labelledby="vp-tab-ascii"
+                                    hidden
+                                >
+                                    <div class="ascii-tab-stage" id="ascii-stage">
+                                        <canvas
+                                            id="ascii-canvas"
+                                            role="img"
+                                            aria-label="Portrait interactif en particules ASCII de Romain Chevalier"
+                                        ></canvas>
+                                    </div>
+                                    <div class="showcase-overlay-bar showcase-overlay-ascii">
+                                        <span class="overlay-caption" data-i18n="viewport_hint">Cliquez sur le portrait pour le fragmenter</span>
+                                        <span class="viewport-fps" aria-hidden="true">60 FPS</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="viewport-tabs"
+                                role="tablist"
+                                aria-label="Aperçu rapide des projets"
+                                data-i18n-aria="vp_tablist_aria"
+                            >
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id="vp-tab-terrain"
+                                    class="viewport-tab is-active"
+                                    aria-selected="true"
+                                    aria-controls="vp-panel-terrain"
+                                    data-vp-target="terrain"
+                                    data-vp-title="ENGINE_VIEWPORT · TERRAIN_3D"
+                                >
+                                    <span class="vp-tab-num" aria-hidden="true">01</span>
+                                    <span data-i18n="vp_tab_terrain">Terrain 3D</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id="vp-tab-rider"
+                                    class="viewport-tab"
+                                    aria-selected="false"
+                                    aria-controls="vp-panel-rider"
+                                    data-vp-target="rider"
+                                    data-vp-title="ENGINE_VIEWPORT · RIDER_SKATE"
+                                >
+                                    <span class="vp-tab-num" aria-hidden="true">02</span>
+                                    <span>Rider Skate</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id="vp-tab-shmup"
+                                    class="viewport-tab"
+                                    aria-selected="false"
+                                    aria-controls="vp-panel-shmup"
+                                    data-vp-target="shmup"
+                                    data-vp-title="ENGINE_VIEWPORT · AEGIS_SHMUP"
+                                >
+                                    <span class="vp-tab-num" aria-hidden="true">03</span>
+                                    <span>SHMUP</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    id="vp-tab-ascii"
+                                    class="viewport-tab"
+                                    aria-selected="false"
+                                    aria-controls="vp-panel-ascii"
+                                    data-vp-target="ascii"
+                                    data-vp-title="PORTRAIT_VIEWPORT · ASCII"
+                                >
+                                    <span class="vp-tab-num" aria-hidden="true">04</span>
+                                    <span>ASCII Lab</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -390,20 +603,17 @@
                     <article class="bento-card bento-bio reveal-up">
                         <div class="quick-facts">
                             <span class="fact-item">
-                                <i
-                                    data-feather="map-pin"
-                                    aria-hidden="true"
-                                ></i>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                                 <span data-i18n="fact_location"
                                     >Paris, France</span
                                 >
                             </span>
                             <span class="fact-item">
-                                <i data-feather="award" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
                                 <span>ISART Digital</span>
                             </span>
                             <span class="fact-item">
-                                <i data-feather="code" aria-hidden="true"></i>
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
                                 <span data-i18n="fact_role"
                                     >Gameplay Programmer &amp; Tech Designer</span
                                 >
@@ -486,7 +696,7 @@
                             <span
                                 class="portrait-role"
                                 data-i18n="portrait_role"
-                                >ISART Digital · Promo 2030</span
+                                >ISART Digital · Gameplay &amp; Tech Design</span
                             >
                         </div>
                     </div>
@@ -494,7 +704,7 @@
                     <!-- Education Timeline -->
                     <article class="bento-card bento-education reveal-up">
                         <h3 class="bento-card-title">
-                            <i data-feather="award" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
                             <span data-i18n="edu_title">Formation</span>
                         </h3>
                         <div class="timeline">
@@ -568,31 +778,32 @@
                         </div>
                     </article>
 
-                    <!-- Vision & Philosophy -->
+                    <!-- Engineering Approach -->
                     <article class="bento-card bento-philosophy reveal-up">
                         <h3 class="bento-card-title">
-                            <i data-feather="compass" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                             <span data-i18n="philo_title"
-                                >Ma Vision &amp; Philosophie</span
+                                >Approche Ingénierie &amp; Gameplay</span
                             >
                         </h3>
                         <blockquote
                             class="philosophy-quote"
                             data-i18n="philo_quote"
                         >
-                            « Créer des systèmes qui résistent au joueur pour
-                            valoriser son intelligence et son effort. »
+                            « Livrer des systèmes découplés, lisibles et réactifs où chaque milliseconde compte manette en main. »
                         </blockquote>
                         <ul class="philosophy-list">
                             <li data-i18n="philo_1">
-                                <strong>La Force Silencieuse :</strong>
-                                Puissance sans besoin de validation, l'action
-                                prime sur les mots.
+                                <strong>Architecture maintenable :</strong>
+                                State Machines, Command Pattern, ScriptableObjects et zéro-GC en boucle chaude.
                             </li>
                             <li data-i18n="philo_2">
-                                <strong>L'Excellence par l'Habitude :</strong>
-                                Faire de la qualité une répétition, pas un acte
-                                isolé.
+                                <strong>Game Feel mesurable :</strong>
+                                Hit Stop calibré, physique vectorielle custom, caméra réactive et outils éditeur.
+                            </li>
+                            <li data-i18n="philo_3">
+                                <strong>Opérationnel en studio :</strong>
+                                Autonome sur Unity 6, Godot et Git — dispo du 5 Mai au 31 Août.
                             </li>
                         </ul>
                     </article>
@@ -600,7 +811,7 @@
                     <!-- Skills Grid (100% i18n) -->
                     <article class="bento-card bento-skills reveal-up">
                         <h3 class="bento-card-title">
-                            <i data-feather="cpu" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
                             <span data-i18n="tech_intro"
                                 >Technologies &amp; Savoir-faire clés</span
                             >
@@ -779,13 +990,12 @@
                             aria-label="Ouvrir l'étude de cas : Génération Procédurale 3D"
                         >
                             <img
-                                src="assets/Projects/Terrain_Procedural/Gameplay.webp"
+                                src="assets/Projects/Terrain_Procedural/Gameplay_clean.webp"
                                 alt="Capture temps réel du générateur de terrain procédural 3D sous Unity 6"
                                 width="1200"
-                                height="540"
+                                height="750"
                                 loading="lazy"
                             />
-                            <span class="media-engine-badge">Unity 6 · URP</span>
                             <span
                                 class="media-expand-hint"
                                 data-i18n="open_case_study"
@@ -800,6 +1010,7 @@
                                     data-i18n="featured_overline"
                                     >Projet Phare</span
                                 >
+                                <span class="engine-pill">Unity 6 · URP</span>
                                 <span
                                     class="project-role-pill"
                                     data-i18n="role_solo_tools"
@@ -866,21 +1077,13 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Code GitHub — Génération Procédurale 3D"
-                                        ><i
-                                            data-feather="github"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></a>
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                                     <a
                                         href="https://youtu.be/VFNAJGFIzn0"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Devlog YouTube — Génération Procédurale 3D"
-                                        ><i
-                                            data-feather="youtube"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></a>
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
                                 </div>
                             </div>
                         </div>
@@ -905,7 +1108,6 @@
                                 height="754"
                                 loading="lazy"
                             />
-                            <span class="media-engine-badge">Unity 6 · 2.5D</span>
                             <span
                                 class="media-expand-hint"
                                 data-i18n="open_case_study"
@@ -920,6 +1122,7 @@
                                     data-i18n="featured_overline"
                                     >Projet Phare</span
                                 >
+                                <span class="engine-pill">Unity 6 · 2.5D</span>
                                 <span
                                     class="project-role-pill"
                                     data-i18n="role_solo_physics"
@@ -985,11 +1188,7 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Code GitHub — Rider Skate"
-                                        ><i
-                                            data-feather="github"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></a>
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                                 </div>
                             </div>
                         </div>
@@ -1014,7 +1213,6 @@
                                 height="675"
                                 loading="lazy"
                             />
-                            <span class="media-engine-badge">Godot · C#</span>
                             <span
                                 class="media-expand-hint"
                                 data-i18n="open_case_study"
@@ -1029,6 +1227,7 @@
                                     data-i18n="featured_overline"
                                     >Projet Phare</span
                                 >
+                                <span class="engine-pill">Godot · C#</span>
                                 <span
                                     class="project-role-pill"
                                     data-i18n="role_gamefeel"
@@ -1092,21 +1291,13 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Code GitHub — AEGIS OVERDRIVE"
-                                        ><i
-                                            data-feather="github"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></a>
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
                                     <a
                                         href="https://youtu.be/PX2R_gI4D14"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label="Walkthrough YouTube — AEGIS OVERDRIVE"
-                                        ><i
-                                            data-feather="youtube"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></a>
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
                                 </div>
                             </div>
                         </div>
@@ -1132,21 +1323,36 @@
                             data-tech="unity"
                             data-project-id="zelda"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="zelda"
-                                aria-label="Ouvrir les détails : Remake Zelda"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
                                     src="assets/Projects/Zelda_LA_Unity/Gameplay.webp"
-                                    alt="Capture de gameplay du Remake Zelda sous Unity"
+                                    alt=""
                                     width="1200"
                                     height="675"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Unity · C#</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Unity · C#</span>
+                                </div>
+                                <div class="showcase-links">
+                                    <a
+                                        href="https://youtu.be/oznwVu8Eul4"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Devlog YouTube — Remake Zelda"
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1159,9 +1365,8 @@
                                     data-i18n="p_zelda_desc"
                                 >
                                     Refactor solo sur Unity : State Machine
-                                    joueur/combat, Stateless Behavior Tree pour
-                                    l'IA ennemie et persistance chiffrée via
-                                    IDataPersistence.
+                                    joueur, Behavior Tree IA et sauvegarde
+                                    chiffrée (IDataPersistence).
                                 </p>
                                 <ul class="showcase-tech">
                                     <li>State Machine</li>
@@ -1179,28 +1384,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Profil GitHub — Remake Zelda"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                        <a
-                                            href="https://youtu.be/oznwVu8Eul4"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Devlog YouTube — Remake Zelda"
-                                            ><i
-                                                data-feather="youtube"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1211,21 +1394,36 @@
                             data-tech="godot"
                             data-project-id="sokoban"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="sokoban"
-                                aria-label="Ouvrir les détails : SOKOBAN (Fake 3D in 2D)"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
-                                    src="assets/Projects/SOKOBAN/TitleCard.webp"
-                                    alt="Écran titre de SOKOBAN version casino"
+                                    src="assets/Projects/SOKOBAN/level1.webp"
+                                    alt=""
                                     width="1200"
                                     height="750"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Godot · C#</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Godot · C#</span>
+                                </div>
+                                <div class="showcase-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/SOKOBAN-basic-prototype"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — SOKOBAN"
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1237,10 +1435,9 @@
                                     class="showcase-desc"
                                     data-i18n="p_sokoban_desc"
                                 >
-                                    Réinterprétation casino de Sokoban : dé
-                                    roulant en physique discrète, Command
-                                    Pattern (Undo/Redo illimité) et pathfinding
-                                    A*.
+                                    Sokoban thème casino : dé roulant en
+                                    physique discrète, Undo/Redo illimité
+                                    (Command Pattern) et pathfinding A*.
                                 </p>
                                 <ul class="showcase-tech">
                                     <li>Command Pattern</li>
@@ -1258,18 +1455,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges/SOKOBAN-basic-prototype"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Code GitHub — SOKOBAN"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1280,21 +1465,36 @@
                             data-tech="godot"
                             data-project-id="ofg"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="ofg"
-                                aria-label="Ouvrir les détails : Mobile Mini Game OFG"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
-                                    src="assets/Projects/One_Button_Game/Gameplay.webp"
-                                    alt="Capture de gameplay de Mobile Mini Game OFG"
-                                    width="1080"
-                                    height="1440"
+                                    src="assets/Projects/One_Button_Game/Gameplay_clean.webp"
+                                    alt=""
+                                    width="1038"
+                                    height="1394"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Godot · C#</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Godot · C#</span>
+                                </div>
+                                <div class="showcase-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/One-Button-Game"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — Mobile Mini Game OFG"
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1306,10 +1506,9 @@
                                     class="showcase-desc"
                                     data-i18n="p_mobile_desc"
                                 >
-                                    One Finger Game multijoueur local (2 joueurs
-                                    sur un seul écran). Systèmes polaires et
-                                    trigonométrie appliquée pour des
-                                    interactions tactiles fluides.
+                                    One Finger Game local 2 joueurs sur un seul
+                                    écran, piloté par coordonnées polaires et
+                                    trigonométrie.
                                 </p>
                                 <ul class="showcase-tech">
                                     <li data-i18n="tag_polar">
@@ -1329,18 +1528,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges/One-Button-Game"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Code GitHub — Mobile Mini Game OFG"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1351,21 +1538,28 @@
                             data-tech="unreal"
                             data-project-id="unreal"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="unreal"
-                                aria-label="Ouvrir les détails : Unreal Engine Project"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
-                                    src="assets/Projects/Proto_Zelda_Unreal/Project_Screen.webp"
-                                    alt="Prototype 3D Unreal Engine avec mécanique d'escalade"
+                                    src="assets/Projects/Proto_Zelda_Unreal/Climbing.webp"
+                                    alt=""
                                     width="1200"
                                     height="531"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Unreal · BP</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Unreal · BP</span>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1377,9 +1571,9 @@
                                     class="showcase-desc"
                                     data-i18n="p_unreal_desc_short"
                                 >
-                                    Prototypage de mécaniques 3D : système de
-                                    santé modulaire et escalade procédurale via
-                                    les Blueprints d'Unreal Engine.
+                                    Prototypage 3D en Blueprints : composant de
+                                    santé modulaire et escalade procédurale par
+                                    raycasts.
                                 </p>
                                 <ul class="showcase-tech">
                                     <li>Unreal Engine</li>
@@ -1397,18 +1591,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Profil GitHub — Unreal Engine Project"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1419,21 +1601,36 @@
                             data-tech="python"
                             data-project-id="short"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="short"
-                                aria-label="Ouvrir les détails : Short Création"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
                                     src="assets/Projects/Short_Creation/Video_Clipper_Pro.webp"
-                                    alt="Interface de l'outil Short Création Video Clipper Pro"
+                                    alt=""
                                     width="889"
                                     height="822"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Python · CUDA</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Python · CUDA</span>
+                                </div>
+                                <div class="showcase-links">
+                                    <a
+                                        href="https://github.com/crocs-rouges/Video-Clipper-Pro"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="Code GitHub — Short Création"
+                                        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1445,9 +1642,8 @@
                                     class="showcase-desc"
                                     data-i18n="p_short_desc"
                                 >
-                                    Outil de production vidéo automatisé
-                                    découpant des formats longs en 9:16.
-                                    Pipeline accéléré par GPU NVIDIA (CUDA),
+                                    Outil d'export vidéo 9:16 automatisé avec
+                                    accélération GPU NVIDIA CUDA,
                                     multiprocessing et GUI Tkinter.
                                 </p>
                                 <ul class="showcase-tech">
@@ -1466,18 +1662,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges/Video-Clipper-Pro"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Code GitHub — Short Création"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1488,21 +1672,28 @@
                             data-tech="unity"
                             data-project-id="isart"
                         >
-                            <button
-                                type="button"
-                                class="showcase-thumb-btn"
-                                data-open-project="isart"
-                                aria-label="Ouvrir les détails : ISART Summer School Project"
-                            >
+                            <div class="showcase-bg-clip" aria-hidden="true">
                                 <img
                                     src="assets/Projects/Isart_Summer/Gameplay.webp"
-                                    alt="Capture de gameplay du jeu 2D top-down ISART Summer School"
+                                    alt=""
                                     width="1200"
                                     height="680"
+                                    class="showcase-bg-img"
                                     loading="lazy"
                                 />
-                                <span class="thumb-badge">Unity · 2D</span>
-                            </button>
+                                <div class="showcase-scrim"></div>
+                                <div class="tilt-glare"></div>
+                            </div>
+
+                            <div class="showcase-card-top">
+                                <div class="showcase-top-left">
+                                    <span class="showcase-card-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                    </span>
+                                    <span class="engine-pill">Unity · 2D</span>
+                                </div>
+                            </div>
+
                             <div class="showcase-body">
                                 <h4
                                     class="showcase-title"
@@ -1514,10 +1705,9 @@
                                     class="showcase-desc"
                                     data-i18n="p_isart_desc1"
                                 >
-                                    Jeu d'action top-down 2D réalisé sous Unity
-                                    : combat projectiles/arc, gestion de vagues
-                                    d'ennemis et State Machine de pattern de
-                                    boss.
+                                    Action top-down 2D sous Unity : tir à
+                                    l'arc, gestion de vagues et State Machine
+                                    de boss à phases.
                                 </p>
                                 <ul class="showcase-tech">
                                     <li>Unity</li>
@@ -1535,18 +1725,6 @@
                                         >
                                         <span aria-hidden="true">&rarr;</span>
                                     </button>
-                                    <div class="showcase-links">
-                                        <a
-                                            href="https://github.com/crocs-rouges"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Profil GitHub — ISART Summer School Project"
-                                            ><i
-                                                data-feather="github"
-                                                aria-hidden="true"
-                                            ></i
-                                        ></a>
-                                    </div>
                                 </div>
                             </div>
                         </article>
@@ -1600,9 +1778,6 @@
                                 height="720"
                                 loading="lazy"
                             />
-                            <span class="video-type-badge" data-i18n="v_badge_devlog"
-                                >Devlog</span
-                            >
                             <span class="play-badge" aria-hidden="true">
                                 <svg
                                     viewBox="0 0 24 24"
@@ -1615,6 +1790,9 @@
                             </span>
                         </div>
                         <div class="video-info">
+                            <span class="video-type-badge" data-i18n="v_badge_devlog"
+                                >Devlog</span
+                            >
                             <h3 data-i18n="v_terrain_title">
                                 Générateur de Monde 3D (Unity)
                             </h3>
@@ -1640,9 +1818,6 @@
                                 height="720"
                                 loading="lazy"
                             />
-                            <span class="video-type-badge" data-i18n="v_badge_devlog"
-                                >Devlog</span
-                            >
                             <span class="play-badge" aria-hidden="true">
                                 <svg
                                     viewBox="0 0 24 24"
@@ -1655,50 +1830,15 @@
                             </span>
                         </div>
                         <div class="video-info">
+                            <span class="video-type-badge" data-i18n="v_badge_devlog"
+                                >Devlog</span
+                            >
                             <h3 data-i18n="v_trailer1_title">
                                 Zelda Remake (Unity)
                             </h3>
                             <p data-i18n="v_trailer1_desc">
                                 Devlog sur la création d'un remake de Zelda
                                 Link's Awakening sur Unity.
-                            </p>
-                        </div>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="video-card reveal-up"
-                        data-type="youtube"
-                        data-title-key="v_trailer2_title"
-                        data-src="https://www.youtube.com/embed/stYrd2LLf94?autoplay=1"
-                    >
-                        <div class="video-thumb">
-                            <img
-                                src="https://img.youtube.com/vi/stYrd2LLf94/maxresdefault.jpg"
-                                alt="Miniature du montage Best Of REPO"
-                                width="1280"
-                                height="720"
-                                loading="lazy"
-                            />
-                            <span class="video-type-badge" data-i18n="v_badge_edit"
-                                >Montage</span
-                            >
-                            <span class="play-badge" aria-hidden="true">
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    width="22"
-                                    height="22"
-                                    fill="currentColor"
-                                >
-                                    <polygon points="6 4 20 12 6 20 6 4" />
-                                </svg>
-                            </span>
-                        </div>
-                        <div class="video-info">
-                            <h3 data-i18n="v_trailer2_title">Best Of REPO</h3>
-                            <p data-i18n="v_trailer2_desc">
-                                Montage dynamique d'une session hilarante entre
-                                amis sur REPO.
                             </p>
                         </div>
                     </button>
@@ -1718,11 +1858,6 @@
                                 height="720"
                                 loading="lazy"
                             />
-                            <span
-                                class="video-type-badge"
-                                data-i18n="v_badge_walkthrough"
-                                >Walkthrough</span
-                            >
                             <span class="play-badge" aria-hidden="true">
                                 <svg
                                     viewBox="0 0 24 24"
@@ -1735,6 +1870,11 @@
                             </span>
                         </div>
                         <div class="video-info">
+                            <span
+                                class="video-type-badge"
+                                data-i18n="v_badge_walkthrough"
+                                >Walkthrough</span
+                            >
                             <h3 data-i18n="v_shmup_title">SHMUP Walkthrough</h3>
                             <p data-i18n="v_shmup_desc">
                                 Aperçu complet du gameplay d'Aegis Overdrive.
@@ -1794,6 +1934,82 @@
                         type="button"
                         class="gallery-card"
                         data-category="photo"
+                        data-caption-fr="Silhouette sur aiguille alpine face aux glaciers"
+                        data-caption-en="Silhouette on an alpine needle facing glaciers"
+                    >
+                        <img
+                            src="assets/Art/Alpine_Peak_Summit.webp"
+                            alt="Silhouette sur aiguille alpine face aux glaciers"
+                            width="1200"
+                            height="1600"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Silhouette sur aiguille alpine</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
+                        data-caption-fr="Glacier et sommet du Mont Blanc"
+                        data-caption-en="Mont Blanc glacier and summit"
+                    >
+                        <img
+                            src="assets/Art/Mont_Blanc_Glacier.webp"
+                            alt="Glacier et sommet du Mont Blanc"
+                            width="1600"
+                            height="1200"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Glacier du Mont Blanc</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
+                        data-caption-fr="Ciel crépusculaire magenta et caténaires de tramway"
+                        data-caption-en="Magenta twilight sky and tramway lines"
+                    >
+                        <img
+                            src="assets/Art/Urban_Sunset_Tracks.webp"
+                            alt="Ciel crépusculaire magenta et caténaires de tramway"
+                            width="1200"
+                            height="1600"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Crépuscule urbain magenta</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="art"
+                        data-caption-fr="Illustration — Gwen"
+                        data-caption-en="Illustration — Gwen"
+                    >
+                        <img
+                            src="assets/Art/Gwen@0,25x.webp"
+                            alt="Illustration — Gwen"
+                            width="1200"
+                            height="1200"
+                            class="gallery-img"
+                            loading="lazy"
+                        />
+                        <span class="gallery-card-caption"
+                            >Illustration — Gwen</span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        class="gallery-card"
+                        data-category="photo"
                         data-caption-fr="Ambiance urbaine"
                         data-caption-en="Urban atmosphere"
                     >
@@ -1824,25 +2040,6 @@
                         />
                         <span class="gallery-card-caption"
                             >Fort Boyard au large</span
-                        >
-                    </button>
-                    <button
-                        type="button"
-                        class="gallery-card"
-                        data-category="art"
-                        data-caption-fr="Illustration — Gwen"
-                        data-caption-en="Illustration — Gwen"
-                    >
-                        <img
-                            src="assets/Art/Gwen@0,25x.webp"
-                            alt="Illustration — Gwen"
-                            width="1200"
-                            height="1200"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                        <span class="gallery-card-caption"
-                            >Illustration — Gwen</span
                         >
                     </button>
                     <button
@@ -1900,63 +2097,6 @@
                         />
                         <span class="gallery-card-caption"
                             >Illustration — Music Girl</span
-                        >
-                    </button>
-                    <button
-                        type="button"
-                        class="gallery-card"
-                        data-category="photo"
-                        data-caption-fr="Silhouette sur aiguille alpine face aux glaciers"
-                        data-caption-en="Silhouette on an alpine needle facing glaciers"
-                    >
-                        <img
-                            src="assets/Art/Alpine_Peak_Summit.webp"
-                            alt="Silhouette sur aiguille alpine face aux glaciers"
-                            width="1200"
-                            height="1600"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                        <span class="gallery-card-caption"
-                            >Silhouette sur aiguille alpine</span
-                        >
-                    </button>
-                    <button
-                        type="button"
-                        class="gallery-card"
-                        data-category="photo"
-                        data-caption-fr="Glacier et sommet du Mont Blanc"
-                        data-caption-en="Mont Blanc glacier and summit"
-                    >
-                        <img
-                            src="assets/Art/Mont_Blanc_Glacier.webp"
-                            alt="Glacier et sommet du Mont Blanc"
-                            width="1600"
-                            height="1200"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                        <span class="gallery-card-caption"
-                            >Glacier du Mont Blanc</span
-                        >
-                    </button>
-                    <button
-                        type="button"
-                        class="gallery-card"
-                        data-category="photo"
-                        data-caption-fr="Ciel crépusculaire magenta et caténaires de tramway"
-                        data-caption-en="Magenta twilight sky and tramway lines"
-                    >
-                        <img
-                            src="assets/Art/Urban_Sunset_Tracks.webp"
-                            alt="Ciel crépusculaire magenta et caténaires de tramway"
-                            width="1200"
-                            height="1600"
-                            class="gallery-img"
-                            loading="lazy"
-                        />
-                        <span class="gallery-card-caption"
-                            >Crépuscule urbain magenta</span
                         >
                     </button>
                     <button
@@ -2331,7 +2471,7 @@
                             href="mailto:romain.chevalier40@gmail.com"
                             class="btn-primary interactive"
                         >
-                            <i data-feather="mail" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                             <span data-i18n="contact_btn_email"
                                 >M'envoyer un email</span
                             >
@@ -2394,7 +2534,7 @@
                             class="btn-secondary interactive"
                             download="CV_Romain_Chevalier.pdf"
                         >
-                            <i data-feather="file-text" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                             <span data-i18n="btn_download_cv"
                                 >Télécharger mon CV</span
                             >
@@ -2414,7 +2554,7 @@
                             aria-label="Appeler le 06 09 13 48 80"
                             data-i18n-aria="phone_aria"
                         >
-                            <i data-feather="phone" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                             <span>06 09 13 48 80</span>
                         </a>
                         <a
@@ -2423,7 +2563,7 @@
                             rel="noopener noreferrer"
                             class="contact-social-pill interactive"
                         >
-                            <i data-feather="linkedin" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                             <span>LinkedIn</span>
                         </a>
                         <a
@@ -2432,7 +2572,7 @@
                             rel="noopener noreferrer"
                             class="contact-social-pill interactive"
                         >
-                            <i data-feather="github" aria-hidden="true"></i>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                             <span>GitHub</span>
                         </a>
                     </div>
@@ -2507,12 +2647,51 @@
                 </div>
 
                 <div class="dialog-scroll-body">
-                    <div class="pm-media-wrap" id="pm-media-wrap">
-                        <img id="pm-img" src="" alt="" />
+                    <div class="pm-media-section">
+                        <div class="pm-media-wrap" id="pm-media-wrap">
+                            <img id="pm-img" alt="" width="1200" height="675" />
+                            <button
+                                type="button"
+                                id="pm-prev"
+                                class="pm-carousel-nav pm-prev"
+                                aria-label="Image précédente"
+                                data-i18n-aria="lightbox_prev_aria"
+                                hidden
+                            >
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button
+                                type="button"
+                                id="pm-next"
+                                class="pm-carousel-nav pm-next"
+                                aria-label="Image suivante"
+                                data-i18n-aria="lightbox_next_aria"
+                                hidden
+                            >
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </div>
+                        <p id="pm-caption" class="pm-caption" hidden></p>
+                        <div id="pm-thumbs" class="pm-thumbs" hidden></div>
                     </div>
 
                     <h2 id="pm-title" class="pm-title"></h2>
                     <p id="pm-desc" class="pm-desc"></p>
+
+                    <div class="pm-breakdown-grid" id="pm-breakdown-grid">
+                        <div class="pm-breakdown-card">
+                            <h3 class="pm-section-title" data-i18n="pm_challenge_title">
+                                Défi technique
+                            </h3>
+                            <p id="pm-challenge" class="pm-challenge-text"></p>
+                        </div>
+                        <div class="pm-breakdown-card">
+                            <h3 class="pm-section-title" data-i18n="pm_pipeline_title">
+                                Pipeline d'architecture
+                            </h3>
+                            <div id="pm-architecture-flow" class="pm-pipeline"></div>
+                        </div>
+                    </div>
 
                     <div class="pm-section">
                         <h3
@@ -2522,6 +2701,18 @@
                             Points clés techniques &amp; architecture
                         </h3>
                         <ul id="pm-highlights" class="pm-highlights"></ul>
+                    </div>
+
+                    <div class="pm-section" id="pm-code-section" hidden>
+                        <h3 class="pm-section-title" data-i18n="pm_code_title">
+                            Extrait technique
+                        </h3>
+                        <div class="pm-code-block">
+                            <div class="pm-code-header">
+                                <span id="pm-code-filename" class="pm-code-filename"></span>
+                            </div>
+                            <pre><code id="pm-code"></code></pre>
+                        </div>
                     </div>
 
                     <div class="pm-section">
@@ -2633,7 +2824,7 @@
                     </button>
 
                     <figure class="lightbox-figure">
-                        <img id="lightbox-img" src="" alt="" />
+                        <img id="lightbox-img" alt="" />
                         <figcaption
                             id="lightbox-caption"
                             class="lightbox-caption"
@@ -2684,7 +2875,6 @@
             </div>
         </div>
 
-        <script src="src/assets/asciiData.js" defer></script>
         <script src="js/script.js" defer></script>
     </body>
 </html>
