@@ -157,6 +157,12 @@ const translations = {
         p_isart_title: "ISART Summer School Project",
         p_isart_desc1:
             "Action top-down 2D sous Unity : tir à l'arc, gestion de vagues et State Machine de boss à phases.",
+        p_skatformer_title: "SkatFormer (Platformer 3D)",
+        p_skatformer_desc:
+            "Platformer 3D skate porté sur Nintendo Switch : State Machine modulaire, grappin orbital tangentiel, Coyote Time et FX DOTween.",
+        p_rush_title: "RUSH (3D Puzzle)",
+        p_rush_desc:
+            "Puzzle 3D sur grille piloté par un TickManager (x0.1 à x32), State Machine de cube à 11 états, téléporteurs et convoyeurs.",
 
         video_title: "vidéos & devlogs",
         video_desc:
@@ -371,6 +377,12 @@ const translations = {
         p_isart_title: "ISART Summer School Project",
         p_isart_desc1:
             "Top-down 2D action game in Unity featuring bow/projectile combat, wave management, and a State Machine boss pattern.",
+        p_skatformer_title: "SkatFormer (3D Platformer)",
+        p_skatformer_desc:
+            "3D skate platformer ported to Nintendo Switch: modular State Machine, tangential orbital grapple, Coyote Time, and DOTween FX.",
+        p_rush_title: "RUSH (3D Puzzle)",
+        p_rush_desc:
+            "Grid-based 3D puzzle driven by a variable TickManager (x0.1 to x32), 11-state cube FSM, portals, and conveyors.",
 
         video_title: "videos & devlogs",
         video_desc:
@@ -870,6 +882,156 @@ if (isAccelerating)
                 "Bow and projectile combat loop with responsive aiming and hit feedback.",
                 "Progressive enemy wave spawner balancing combat pacing and arena control.",
                 "Boss AI State Machine structuring clear attack telegraphs, phases, and punish windows."
+            ]
+        }
+    },
+    skatformer: {
+        engine: "Unity 6 · C# · Switch",
+        image: "assets/Projects/SkatFormer/Full_Speed.webp",
+        gallery: [
+            {
+                src: "assets/Projects/SkatFormer/Full_Speed.webp",
+                captionFr: "Prise de vitesse sur rampe avec traînées dynamiques et HUD Switch",
+                captionEn: "High-speed ramp momentum with speed trails and Switch HUD"
+            },
+            {
+                src: "assets/Projects/SkatFormer/Grapple.webp",
+                captionFr: "Grappin orbital tangentiel autour d'un pilier avec conservation d'inertie",
+                captionEn: "Tangential orbital grapple around a pillar preserving momentum"
+            },
+            {
+                src: "assets/Projects/SkatFormer/In_Game.webp",
+                captionFr: "Contrôleur skate 3D et gestion de l'accélération au sol",
+                captionEn: "3D skate controller and ground acceleration handling"
+            },
+            {
+                src: "assets/Projects/SkatFormer/Collectible.webp",
+                captionFr: "Système de collectibles persistants (lettres & roues) par niveau",
+                captionEn: "Persistent per-level collectibles (letters & wheels)"
+            },
+            {
+                src: "assets/Projects/SkatFormer/Title_Screen.webp",
+                captionFr: "Écran titre et survol du parcours 3D SkatFormer",
+                captionEn: "Title screen and 3D course overview in SkatFormer"
+            }
+        ],
+        github: null,
+        pipeline: ["Switch Inputs", "Player FSM", "Orbital Grapple", "DOTween FX", "JSON Save"],
+        code: {
+            filename: "PlayerGrappleState.cs",
+            snippet: `activeMinOrbitRadius = Mathf.Max(player.minOrbitRadius, lPillarRadius + 2f);
+Vector3 lToAnchor = player.grapplePosition - player.transform.position;
+lToAnchor.y = 0f;
+float lDistance = lToAnchor.magnitude;
+ropeLength = Mathf.Clamp(lDistance, activeMinOrbitRadius, player.grappleDistance);
+lastFlatRadialDir = lDistance > 0.001f ? (lToAnchor / lDistance) : player.transform.forward;
+orbitSpeed = Mathf.Max(player.minOrbitSpeed, new Vector3(lVelocity.x, 0f, lVelocity.z).magnitude);`
+        },
+        tech: [
+            "Unity 6 & C#",
+            "Nintendo Switch Port",
+            "State Machine (4 States)",
+            "Orbital Grapple Physics",
+            "DOTween",
+            "JSON Persistence"
+        ],
+        fr: {
+            title: "SkatFormer (Platformer 3D — Switch)",
+            role: "Solo · Gameplay & Port Switch",
+            imageAlt: "SkatFormer platformer 3D skate porté sur Nintendo Switch",
+            challenge: "Conserver une sensation de vitesse fluide et un grappin orbital tangentiel précis tout en respectant les contraintes CPU/inputs du build Nintendo Switch.",
+            desc: "Platformer 3D arcade autour du skate développé sous Unity 6 et compilé pour Nintendo Switch (.nsp). Architecture orientée State Machine séparant clairement sol, air, grappin orbital et respawn avec sauvegarde JSON persistante.",
+            highlights: [
+                "State Machine joueur modulaire (Ground, Air, Grapple, Dead) gérant Coyote Time, Jump Buffer, Dash directionnel et Tuck aérien.",
+                "Mécanique de grappin orbital tangentiel calculant le rayon minimum autour du pilier et injectant un boost proportionnel à l'angle accumulé.",
+                "Game Feel DOTween dédié (FOV dynamique selon la vitesse, particules de vitesse, Squash & Stretch) calibré dans PlayerEffectController.",
+                "Portage et packaging Nintendo Switch complet avec mapping manette Switch dédié et persistance JSON (SavingManager)."
+            ]
+        },
+        en: {
+            title: "SkatFormer (3D Platformer — Switch)",
+            role: "Solo · Gameplay & Switch Port",
+            imageAlt: "SkatFormer 3D skate platformer ported to Nintendo Switch",
+            challenge: "Preserve high-speed flow and precise tangential orbital grappling within Nintendo Switch hardware and controller constraints.",
+            desc: "3D skate arcade platformer built in Unity 6 and packaged for Nintendo Switch (.nsp). Clean State Machine architecture separating ground, air, orbital grapple, and death states alongside JSON persistence.",
+            highlights: [
+                "Modular 4-state Player FSM (Ground, Air, Grapple, Dead) implementing Coyote Time, Jump Buffering, directional Dash, and aerial Tuck.",
+                "Tangential orbital grapple clamping rope radius around pillar bounds and awarding angular-momentum release boosts.",
+                "Dedicated DOTween Game Feel layer (speed-driven FOV, speedlines, squash-and-stretch) isolated in PlayerEffectController.",
+                "Full Nintendo Switch build pipeline with native Switch controller prompts and JSON save persistence."
+            ]
+        }
+    },
+    rush: {
+        engine: "Unity 6 · C# · DOTween",
+        image: "assets/Projects/RUSH/Level_Custom_4.webp",
+        gallery: [
+            {
+                src: "assets/Projects/RUSH/Level_Custom_4.webp",
+                captionFr: "Niveau avancé combinant cubes multi-couleurs, flèches et portails de téléportation",
+                captionEn: "Advanced level combining multi-color cubes, directional tiles, and teleporters"
+            },
+            {
+                src: "assets/Projects/RUSH/Teleportation.webp",
+                captionFr: "Résolution synchronisée de téléporteurs et contrôle de vitesse x3",
+                captionEn: "Tick-synchronized teleporter resolution at x3 simulation speed"
+            },
+            {
+                src: "assets/Projects/RUSH/Level_Custom_3.webp",
+                captionFr: "Grille complexe avec convoyeurs, stoppers et croisements temporels",
+                captionEn: "Complex grid layout featuring conveyors, stoppers, and timing intersections"
+            },
+            {
+                src: "assets/Projects/RUSH/Cube_Falling.webp",
+                captionFr: "Animation de chute et détection de vide entre plateformes",
+                captionEn: "Edge-fall transition and void detection across platforms"
+            }
+        ],
+        github: null,
+        pipeline: ["Placement Cam", "PreTick / Tick", "11-State Cube FSM", "DOTween Roll", "MaterialCache"],
+        code: {
+            filename: "RollState.cs",
+            snippet: `Vector3Int lOldGridPos = cube.gridPos;
+Vector3Int lForward = Vector3Int.RoundToInt(cube.transform.forward);
+rotationCenter = (Vector3)lOldGridPos + ((Vector3)lForward * 0.5f) + (Vector3.down * 0.5f);
+rotationAxis = cube.transform.right;
+cube.MoveToNewPos(lOldGridPos + lForward);
+UsefulValues.ResetLocalTransform(visual);
+visual.position = lOldGridPos;
+PlayRollTween();`
+        },
+        tech: [
+            "Unity 6 & C#",
+            "TickManager (x0.1–x32)",
+            "11-State Cube FSM",
+            "DOTween Sequences",
+            "Level Selector & Save",
+            "MaterialCache"
+        ],
+        fr: {
+            title: "RUSH (3D Grid Puzzle)",
+            role: "Solo · Systems & Architecture",
+            imageAlt: "RUSH jeu de puzzle 3D sur grille sous Unity 6",
+            challenge: "Garantir un déterminisme parfait sur grille même en accélérant la simulation jusqu'à x32, sans désynchroniser les animations DOTween.",
+            desc: "Jeu de puzzle 3D déterministe sur grille inspiré de RUSH, développé sous Unity 6. Les mécaniques s'appuient sur une boucle en deux phases (OnPreTick / OnTick) pilotant des cubes à 11 états, spawners, convoyeurs, tourniquets et téléporteurs.",
+            highlights: [
+                "TickManager découplant logique et rendu avec contrôle de vitesse temps réel de x0.1 à x32 et mise à jour logique instantanée.",
+                "State Machine de cube à 11 états (Roll, Move, Fall, ConvoyerLerp, Teleport, WallBump, Stop, Spawner, Kill, Dead, Void).",
+                "Animations DOTween calculées autour de l'arête de bascule avec Squash & Stretch proportionnel à la durée du tick.",
+                "Inventaire de tuiles interactif, caméra de placement/rotation et prévisualisation de niveaux persistante."
+            ]
+        },
+        en: {
+            title: "RUSH (3D Grid Puzzle)",
+            role: "Solo · Systems & Architecture",
+            imageAlt: "RUSH 3D grid-based puzzle game in Unity 6",
+            challenge: "Maintain 100% deterministic grid state up to x32 simulation speed without visual DOTween desynchronization.",
+            desc: "Deterministic 3D grid puzzle inspired by RUSH, built in Unity 6. Driven by a two-phase OnPreTick / OnTick loop orchestrating an 11-state cube FSM alongside spawners, conveyors, turnstiles, and portals.",
+            highlights: [
+                "TickManager separating simulation from visuals with live speed scaling (x0.1 to x32) and immediate logical grid updates.",
+                "11-state Cube FSM (Roll, Move, Fall, ConvoyerLerp, Teleport, WallBump, Stop, Spawner, Kill, Dead, Void).",
+                "Edge-pivot DOTween roll sequences with tick-scaled Squash & Stretch feedback.",
+                "Interactive placement inventory, orbital/placement camera modes, and level preview & save system."
             ]
         }
     }
@@ -2570,6 +2732,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const galleryFilterBtns = document.querySelectorAll(
         ".gallery-filters .filter-btn"
     );
+    const artGrid = document.getElementById("art-gallery-grid");
     const artCards = Array.from(
         document.querySelectorAll("#art-gallery-grid .gallery-card")
     );
@@ -2622,6 +2785,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         lastMatchingCount = matchingCount;
+
+        const visibleCount = isGalleryExpanded
+            ? matchingCount
+            : Math.min(matchingCount, GALLERY_VISIBLE_LIMIT);
+        if (artGrid) {
+            artGrid.classList.toggle(
+                "is-masonry",
+                visibleCount > GALLERY_VISIBLE_LIMIT
+            );
+        }
 
         if (galleryMoreContainer) {
             galleryMoreContainer.style.display =
